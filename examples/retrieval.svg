@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1500" height="462"
+ viewBox="0 0 1500 462" font-family="Arial, Helvetica, DejaVu Sans, sans-serif"
+ font-size="24" fill="#1b262e">
+<title>Two-stage retrieval on synthetic queries</title>
+<desc>A retriever selects five documents. For Q07 the relevant document moves
+from third to first. Recall is the fraction of queries with a hit in the top k.</desc>
+<defs>
+  <marker id="tip" viewBox="0 0 10 10" markerWidth="5" markerHeight="5"
+          orient="auto" refX="9" refY="5"><path d="M0 0L10 5 0 10Z" fill="#364351"/></marker>
+</defs>
+<rect width="1500" height="462" fill="white"/>
+<path d="M25 10H1475 M25 451H1475" stroke="#152933" stroke-width="2"/>
+<path d="M484 36V427 M962 36V427" stroke="#d3d8da" stroke-width="1.5"/>
+<g id="architecture">
+<text x="38" y="63" font-size="35" fill="#1b262e" text-anchor="start" font-family="STIXGeneral, Times New Roman, serif" font-weight="bold" font-style="italic">a</text>
+<text x="82" y="63" font-size="34" fill="#1b262e" text-anchor="start" font-family="STIXGeneral, Times New Roman, serif" font-weight="bold">Two-stage retrieval</text>
+<text x="123" y="123" font-size="24" fill="#1b262e" text-anchor="middle" >Query</text>
+<text x="352" y="123" font-size="24" fill="#1b262e" text-anchor="middle" >Index</text>
+<path d="M123 137V154H192V178" fill="none" stroke="#364351" stroke-width="3" marker-end="url(#tip)"/>
+<path d="M352 137V154H300V178" fill="none" stroke="#364351" stroke-width="3" marker-end="url(#tip)"/>
+<path d="M123 154H63V342H115" fill="none" stroke="#364351" stroke-width="3" marker-end="url(#tip)"/>
+<rect x="121" y="182" width="250" height="58" rx="4" fill="#ecf4f6" stroke="#145c78" stroke-width="2.5"/>
+<text x="246" y="220" font-size="26" fill="#145c78" text-anchor="middle" font-weight="bold">Retriever</text>
+<path d="M246 241V308" fill="none" stroke="#364351" stroke-width="3" marker-end="url(#tip)"/>
+<text x="267" y="284" font-size="23" fill="#64717c" text-anchor="start" >Top 5</text>
+<rect x="121" y="313" width="250" height="58" rx="4" fill="#fff1e9" stroke="#c0441d" stroke-width="2.5"/>
+<text x="246" y="351" font-size="26" fill="#c0441d" text-anchor="middle" font-weight="bold">Reranker</text>
+<path d="M246 372V398" fill="none" stroke="#364351" stroke-width="3" marker-end="url(#tip)"/>
+<text x="246" y="428" font-size="24" fill="#1b262e" text-anchor="middle" >Ranked documents</text>
+</g>
+<g id="query-Q07">
+<text x="517" y="63" font-size="35" fill="#1b262e" text-anchor="start" font-family="STIXGeneral, Times New Roman, serif" font-weight="bold" font-style="italic">b</text>
+<text x="561" y="63" font-size="34" fill="#1b262e" text-anchor="start" font-family="STIXGeneral, Times New Roman, serif" font-weight="bold">Document order for Q07</text>
+<text x="582" y="123" font-size="24" fill="#145c78" text-anchor="middle" >Initial</text>
+<text x="863" y="123" font-size="24" fill="#c0441d" text-anchor="middle" >Reranked</text>
+<path d="M600 165C707 165 737 217 845 217" stroke="#a9b5bd" stroke-width="3" fill="none"/>
+<circle cx="600" cy="165" r="7" fill="#a9b5bd"/>
+<text x="564" y="173" font-size="23" fill="#1b262e" text-anchor="middle" >D1</text>
+<circle cx="845" cy="217" r="7" fill="#a9b5bd"/>
+<text x="881" y="225" font-size="23" fill="#1b262e" text-anchor="middle" >D1</text>
+<path d="M600 217C707 217 737 321 845 321" stroke="#a9b5bd" stroke-width="3" fill="none"/>
+<circle cx="600" cy="217" r="7" fill="#a9b5bd"/>
+<text x="564" y="225" font-size="23" fill="#1b262e" text-anchor="middle" >D2</text>
+<circle cx="845" cy="321" r="7" fill="#a9b5bd"/>
+<text x="881" y="329" font-size="23" fill="#1b262e" text-anchor="middle" >D2</text>
+<path d="M600 321C707 321 737 373 845 373" stroke="#a9b5bd" stroke-width="3" fill="none"/>
+<circle cx="600" cy="321" r="7" fill="#a9b5bd"/>
+<text x="564" y="329" font-size="23" fill="#1b262e" text-anchor="middle" >D4</text>
+<circle cx="845" cy="373" r="7" fill="#a9b5bd"/>
+<text x="881" y="381" font-size="23" fill="#1b262e" text-anchor="middle" >D4</text>
+<path d="M600 373C707 373 737 269 845 269" stroke="#a9b5bd" stroke-width="3" fill="none"/>
+<circle cx="600" cy="373" r="7" fill="#a9b5bd"/>
+<text x="564" y="381" font-size="23" fill="#1b262e" text-anchor="middle" >D5</text>
+<circle cx="845" cy="269" r="7" fill="#a9b5bd"/>
+<text x="881" y="277" font-size="23" fill="#1b262e" text-anchor="middle" >D5</text>
+<path d="M600 269C707 269 737 165 845 165" stroke="white" stroke-width="16" fill="none"/>
+<path d="M600 269C707 269 737 165 845 165" stroke="#c0441d" stroke-width="7" fill="none"/>
+<circle cx="600" cy="269" r="7" fill="#c0441d"/>
+<text x="564" y="277" font-size="23" fill="#c0441d" text-anchor="middle" font-weight="bold">D3</text>
+<circle cx="845" cy="165" r="7" fill="#c0441d"/>
+<text x="881" y="173" font-size="23" fill="#c0441d" text-anchor="middle" font-weight="bold">D3</text>
+<text x="723" y="428" font-size="23" fill="#c0441d" text-anchor="middle" >D3 is the relevant document</text>
+</g>
+<g id="recall">
+<text x="996" y="63" font-size="35" fill="#1b262e" text-anchor="start" font-family="STIXGeneral, Times New Roman, serif" font-weight="bold" font-style="italic">c</text>
+<text x="1040" y="63" font-size="34" fill="#1b262e" text-anchor="start" font-family="STIXGeneral, Times New Roman, serif" font-weight="bold">Recall at k</text>
+<path d="M1084 373h364" stroke="#d0d7da" stroke-width="1.5"/>
+<text x="1067" y="381.0" font-size="21" fill="#64717c" text-anchor="end" >0%</text>
+<path d="M1084 317h364" stroke="#d0d7da" stroke-width="1.5"/>
+<text x="1067" y="325.0" font-size="21" fill="#64717c" text-anchor="end" >25%</text>
+<path d="M1084 261h364" stroke="#d0d7da" stroke-width="1.5"/>
+<text x="1067" y="269.0" font-size="21" fill="#64717c" text-anchor="end" >50%</text>
+<path d="M1084 205h364" stroke="#d0d7da" stroke-width="1.5"/>
+<text x="1067" y="212.99999999999997" font-size="21" fill="#64717c" text-anchor="end" >75%</text>
+<path d="M1084 149h364" stroke="#d0d7da" stroke-width="1.5"/>
+<text x="1067" y="156.99999999999997" font-size="21" fill="#64717c" text-anchor="end" >100%</text>
+<text x="1084" y="405" font-size="22" fill="#1b262e" text-anchor="middle" >1</text>
+<text x="1175" y="405" font-size="22" fill="#1b262e" text-anchor="middle" >2</text>
+<text x="1266" y="405" font-size="22" fill="#1b262e" text-anchor="middle" >3</text>
+<text x="1357" y="405" font-size="22" fill="#1b262e" text-anchor="middle" >4</text>
+<text x="1448" y="405" font-size="22" fill="#1b262e" text-anchor="middle" >5</text>
+<text x="1266" y="434" font-size="22" fill="#1b262e" text-anchor="middle" >Cutoff k</text>
+<polyline points="1084,317.0 1175,272.2 1266,227.4 1357,193.8 1448,149.0" fill="none" stroke="#145c78" stroke-width="4" stroke-dasharray="10 6"/>
+<path d="M1040 112h48" stroke="#145c78" stroke-width="4" stroke-dasharray="10 6"/>
+<circle cx="1064" cy="112" r="8" fill="#145c78"/>
+<text x="1100" y="120" font-size="23" fill="#145c78" text-anchor="start" >Initial</text>
+<circle cx="1084" cy="317.0" r="8" fill="#145c78"/>
+<circle cx="1175" cy="272.2" r="8" fill="#145c78"/>
+<circle cx="1266" cy="227.4" r="8" fill="#145c78"/>
+<circle cx="1357" cy="193.8" r="8" fill="#145c78"/>
+<circle cx="1448" cy="149.0" r="8" fill="#145c78"/>
+<text x="1104" y="340.0" font-size="21" fill="#145c78" text-anchor="start" >25%</text>
+<polyline points="1084,272.2 1175,205.0 1266,171.4 1357,160.2 1448,149.0" fill="none" stroke="#c0441d" stroke-width="4" />
+<path d="M1228 112h48" stroke="#c0441d" stroke-width="4" />
+<path d="M1252 112m0 -10 10 10 -10 10 -10 -10Z" fill="#c0441d"/>
+<text x="1288" y="120" font-size="23" fill="#c0441d" text-anchor="start" >Reranked</text>
+<path d="M1084 272.2m0 -10 10 10 -10 10 -10 -10Z" fill="#c0441d"/>
+<path d="M1175 205.0m0 -10 10 10 -10 10 -10 -10Z" fill="#c0441d"/>
+<path d="M1266 171.4m0 -10 10 10 -10 10 -10 -10Z" fill="#c0441d"/>
+<path d="M1357 160.2m0 -10 10 10 -10 10 -10 -10Z" fill="#c0441d"/>
+<path d="M1448 149.0m0 -10 10 10 -10 10 -10 -10Z" fill="#c0441d"/>
+<text x="1076" y="238.2" font-size="21" fill="#c0441d" text-anchor="start" >45%</text>
+</g>
+</svg>

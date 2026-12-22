@@ -1,51 +1,48 @@
 ---
 name: paper-figures
-description: "为计算机科学、软件工程与机器学习论文从零构思、绘制、修改或评审架构图、实验结果图和方法总览图、论文流程图（method overview / pipeline / teaser）。支持复杂智能体系统、多智能体协作和迭代流程。可从顶会最佳论文和近期系统论文中找原图参考，输出可编辑矢量图或可复现的数据图。"
+description: "Design, draw, revise or review research figures for computer science, software engineering and ML papers. Use for architecture diagrams, method overviews, pipelines, agent workflows, quantitative plots, and finding visual references in papers. Supports English and Chinese (论文绘图、架构图、方法总览、实验结果图)."
 ---
 
-# 论文绘图
+# FigCraft
 
-先明确读者看完图应当能回答什么。已有图时保留用户认可的结构与视觉习惯，从零开始时直接读方法、实现或数据。把用户喜欢的图当作审美线索，留意层次、密度、案例或配色。除非用户明确指定，构图、画风与年代都可以因题而异。
+Identify the question the figure should answer. Start with the manuscript, implementation or data, even if there is no sketch. For revisions, preserve the choices the user likes. A cited example may signal a preference for scale, detail, hierarchy or typography. Choose the layout that fits the evidence.
 
-## 按问题选图
+Use the manuscript language for labels unless the user specifies one. Follow the user's language when discussing the work.
 
-| 读者要回答的问题 | 参考和操作 | 画面主角 |
-| --- | --- | --- |
-| 哪些组件存在，谁向谁传了什么，哪里重复或回退？ | [架构图](references/architecture.md) | 组件、接口和有方向的依赖 |
-| 哪组更好，差多少，在哪些条件下退化，代价如何？ | [实验结果图](references/results.md) | 观测值、对照、尺度和不确定性 |
-| 方法改变了哪一步，为什么会得到这样的产物？ | [方法总览图](references/overview.md) | 同一个例子、关键操作和前后差异 |
+## Select a view
 
-“整体框架”有歧义时看上下文。问模块与运行路径，走架构。问论文贡献或首页首图，走方法总览。一个例子解释推理步骤属于总览，固定输入比较多个变体的实际输出属于结果。可对照 VGGT 的 M05、A01、R10。方法与结果合在一张图时，可用共同的编号、名称或位置把改动与证据对应起来，分面写清不同条件。
+The [figure index](references/index.md) gives a design note and paper link for each example. The linked Chinese guides expand on individual figures. Read only what the task needs.
 
-流程图可以从读者最难理解的关系入手。串行精修、平行分支、互斥方案、反向反馈和多角色协作，可分别参考方法总览中的 M13、M14、M15、M12、M11。画完整流程时，让读者能从一次输入追到终点，看到关键中间产物。
+- **[Architecture](references/architecture.md)** shows components and the objects they exchange. Name the object and direction on ambiguous edges. Walk a normal path and, when applicable, a failure path. Distinguish reads from writes and a retry from a persistent update.
+- **[Method](references/overview.md)** explains what changes. Track one concrete input through the decisive operation. Compare serial refinement (M13), simultaneous branches (M14), mutually exclusive alternatives (M15), feedback (M12) or multiple agents (M11). An opening figure may focus on the main capability.
+- **[Results](references/results.md)** show effect size, conditions, costs and uncertainty. Match observations by key for paired comparisons. Report the unit of analysis, denominator, failures and missing cases. Separate absolute from relative change. Define error bars and verify at least one main result and one exception against the source.
+- **[Agent systems](references/agent-systems.md)** offer examples across the three views. See E03 for a revision alongside its history, E02 for a search tree with multiple roles and E06–E07 for an overview paired with a detail. Use a loop only when the process actually repeats. Identify who can accept a change, when it takes effect and what ends the cycle.
 
-**复杂系统的可选参考**见[近期智能体图例](references/agent-systems.md)。Skill∞ 展示如何用局部例子解释循环，MUSEA 展示多角色与搜索树，QwenPaw-Data 展示如何在总图和细节图之间切换。也可以只借鉴一个局部，例如如何标出历史中被放弃的分支。
+VGGT illustrates the difference between capability (M05), architecture (A01) and a comparison (R10). When combining views, align the intervention and its evidence by name, position or example ID.
 
-需要参考时，按任务选择相关条目，打开图像看实际布局。可按条目中的版本和页码直接打开论文。未看到原图时如实说明。只找灵感时，直接展示有区别的原图，附论文、图号和各自值得看的地方。
+## Consult references
 
-### 查看指定图例
+When asked for inspiration, show relevant figures with the paper title, figure number and the specific feature worth borrowing. Inspect the figure itself. If an image is unavailable, distinguish any inference from the caption.
 
-各指南提供论文原文、PDF 页码和图号。[图例清单](references/catalog.json)还记录了版面坐标。需要看局部原图时，可在技能目录运行 [figures.py](scripts/figures.py)。默认只获取所选编号对应的公开论文并缓存到用户目录。示例命令如下。
+Open the linked PDF page, or run [figures.py](scripts/figures.py) from the skill directory to compare crops. It uses the editions and coordinates in [catalog.json](references/catalog.json).
 
 ```sh
 python3 scripts/figures.py --list
 python3 scripts/figures.py E03 M11
 ```
 
-渲染需要 Python 3.10+ 和 PyMuPDF 1.24.3+。加 `--offline` 可仅使用缓存。打开程序输出的 PNG 查看细节，或用 HTML 并排比对。依赖或网络不可用时可直接查论文链接。
+Rendering needs Python 3.10+ and PyMuPDF 1.24.3+. Selected public PDFs are cached locally. Use `--offline` for cached files or `--lang zh` for Chinese notes. Inspect the generated PNGs or HTML comparison. Respect the original licenses and attribute reused material.
 
-## 从结构到成图
+## Draw and verify
 
-1. 核对图中信息的来源。实现、提案、解释性例子和实测结果分清。项目给了模板就从模板取最终版心宽度。缺尺寸时声明试排宽度，在该宽度评估可读性。
-2. 先安排读图方向和视觉重心。试想去掉颜色和细小文字后，还能否指出主对象、发生的变化和输出。若剩下一串等宽文字框，把关键中间对象画出来，例如一段差异、一棵小树、一个矩阵或一对输出。仅在真实关系需要时使用。
-3. 用对齐表示对应，用间距表示分组。强调色给关键变化，同一角色跨图同色，再配线型、符号或直接标注。减少重复图例、无含义的外框和图内大标题。拥挤时移走实现清单、拆局部图或缩短标签。
-4. 选一个可持续编辑的主源。架构和方法图优先使用带语义分组、真实文本与连接线的 SVG、draw.io 或原生 PPT 对象。实验数据图用可重跑脚本从原始表或核验过的汇总生成，保留数据到图形的映射。按用户格式导出，论文默认配矢量 PDF 和预览。已有文件遵守项目编辑约定。
-5. 打开实际导出件。先在目标宽度读一遍，再放大检查箭头落点、文字遮挡、中文和数学符号、裁边、线条与图例。查看灰度效果，检查可编辑对象和 PDF 中的字体。发现问题就改源、导出、重看。缺少渲染环境时说明未验证项。
+1. Trace the claims to sources. Keep proposals, implemented paths, illustrative inputs and measured results distinguishable. Use the publication's column width or state a working width.
+2. Arrange the main reading path before adding secondary routes. If every step looks like the same text box, expose the object being transformed, such as a diff, matrix or pair of outputs.
+3. Use alignment to show correspondence and spacing to group related elements. Pair color with shape, line style or direct labels. Move implementation detail to a caption or inset when it impairs reading.
+4. Keep editable text, connectors and semantic groups in SVG, draw.io or native slide objects. Generate quantitative plots from the source table or a checked summary using a rerunnable script. Never invent observations. Follow project conventions and requested formats.
+5. Open the actual export. Check legibility at final size, arrow endpoints, clipping, glyphs, math, grayscale contrast and PDF fonts. Correct the source and render again when needed. Identify any check you could not perform.
 
-交付成图时附主源、成图及可直接采用的图注。用到具体参考时，说明图号和借鉴点。必要时给出输入版本、统计口径和假设。图注承担条件和读法，图中保留辨认结果需要的标签。原图只供比对，引用、改编或复用原作时按来源和授权处理。
+Deliver the source, rendered figure and a usable caption. For manuscripts, prefer a vector PDF plus a preview unless another format was requested. Mention data provenance and assumptions where relevant. If a reference shaped the design, specify the figure and what it contributed.
 
-## 维护图库
+## Maintain the collection
 
-A、M、R 三组图例收主会 Best Paper 正奖，ICCV 对应 Marr Prize。增补时核实官方获奖栏目、原文题名、版本、PDF 页和图号。按单张图筛选，只有能补充一种值得学的画法才纳入。提名、亚军、荣誉提名、分赛道和专题奖不混入。
-
-近期系统图例单独标明来源和版本。要找新图时，查看近期论文的总览、系统章节和附录，按单张图的表达效果筛选。时间范围按用户需求调整。用户限定获奖论文时，只给已核实奖项的条目。
+For A, M and R, verify the main conference Best Paper award (Marr Prize at ICCV), title, edition, page and figure number. Keep runners-up, nominations and separate track awards outside those groups. E records recent systems papers and technical reports with version dates. When asked specifically for award papers, use only confirmed winners. For new examples, inspect both the main diagrams and the appendix and select individual figures for the visual technique they illustrate.

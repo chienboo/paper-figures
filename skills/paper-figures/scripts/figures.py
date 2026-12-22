@@ -27,9 +27,9 @@ def download(url):
                 size = response.headers.get("Content-Length")
                 data = response.read(LIMIT + 1)
             if len(data) > LIMIT:
-                raise ValueError("单篇下载超过 80 MiB，请手动核对论文版本")
+                raise ValueError("Download exceeds 80 MiB. Check the source edition.")
             if size and len(data) != int(size):
-                raise OSError(f"下载不完整，已收到 {len(data)} / {size} 字节")
+                raise OSError(f"Incomplete PDF. Received {len(data)} of {size} bytes.")
             return data
         except (OSError, HTTPException) as exc:
             if attempt == 2 or (isinstance(exc, HTTPError) and exc.code < 500):
@@ -42,19 +42,31 @@ def paper_bytes(path, paper, offline):
     if cached:
         data = path.read_bytes()
     elif offline:
-        raise FileNotFoundError(f"缓存中缺少 {path}")
+        raise FileNotFoundError(f"No cached PDF at {path}")
     else:
         data = download(paper["url"])
     if sha256(data).hexdigest() != paper["sha256"]:
-        raise ValueError(f"PDF 与标注版本不一致，请核对来源和缓存 {path}")
+        raise ValueError(f"PDF differs from the cited edition. Check the source and {path}")
     if not cached:
         path.write_bytes(data)
     return data
 
 
-def card(key, figure, paper):
+def caption(figure, lang):
+    if lang == "zh":
+        return f"{figure['name']} · 图 {figure['figure']} · PDF 第 {figure['page']} 页"
+    return f"{figure['name']} · Fig. {figure['figure']} · PDF p. {figure['page']}"
+
+
+def card(key, figure, paper, lang="en"):
     url = escape(paper["url"]) + "#page=" + str(figure["page"])
-    label = f"{figure['name']} · 图 {figure['figure']} · PDF 第 {figure['page']} 页"
+    label = caption(figure, lang)
+    if lang == "zh":
+        title = figure["heading"]
+        note = f"<p>{escape(figure['read'])}</p><p><b>画法　</b>{escape(figure['apply'])}</p>"
+    else:
+        title = figure["heading_en"]
+        note = f"<p>{escape(figure['note_en'])}</p>"
     attribution = escape(paper.get("conf", "") + " " + paper.get("prize", ""))
     if "award" in paper:
         source = f'<a href="{escape(paper["award"])}">{attribution}</a>'
@@ -62,56 +74,68 @@ def card(key, figure, paper):
         source = "arXiv · " + escape(paper["version_date"])
     return f"""<article id="{key}">
         <small>{key}　/　{source}</small>
-        <h2>{escape(figure['heading'])}</h2>
+        <h2>{escape(title)}</h2>
         <a href="{key}.png"><img src="{key}.png" alt="{escape(label)}"></a>
         <p><a href="{url}">{escape(label)} ↗</a></p>
-        <p>{escape(figure['read'])}</p>
-        <p><b>画法　</b>{escape(figure['apply'])}</p>
+        {note}
     </article>"""
 
 
-def gallery(cards):
-    return """<!doctype html><html lang="zh-CN"><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>论文绘图参考</title><style>
+def gallery(cards, lang="en"):
+    if lang == "zh":
+        code = "zh-CN"
+        title = "FigCraft · 论文绘图参考"
+        note = "点击图片查看原图。图例供本机学习，版权归相应作者及权利人。"
+    else:
+        code = "en"
+        title = "FigCraft · Figure references"
+        note = "Select a figure to enlarge it. Original figures belong to their respective rights holders."
+    styles = """
 body{font:16px/1.7 system-ui,sans-serif;color:#152f41;background:#f4f6f6;margin:3vw}
 main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:20px}
 article{background:white;border:1px solid #c8d6d9;border-radius:8px;padding:20px;min-width:0}
 img{width:100%;aspect-ratio:1.75;object-fit:contain;cursor:zoom-in}
 h2,p{margin:.4em 0} a,b,small{color:#00675a}a{text-underline-offset:.2em}
-</style><h1>论文绘图参考</h1><p>点击图片查看原图。图例供本机学习，版权归相应作者及权利人。</p>
-<main>""" + "\n".join(cards) + "</main></html>\n"
+"""
+    body = "\n".join(cards)
+    return f"""<!doctype html><html lang="{code}"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title}</title><style>{styles}</style>
+<h1>{title}</h1><p>{note}</p><main>{body}</main></html>
+"""
 
 
 def main():
     catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
     figures = catalog["figures"]
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("ids", nargs="*", type=str.upper, help="图例编号，如 E03 M11")
-    parser.add_argument("--list", action="store_true", help="列出图号和来源，无需联网")
-    parser.add_argument("--all", action="store_true", help="选择全部图例")
-    parser.add_argument("--offline", action="store_true", help="只读取已缓存的论文")
-    parser.add_argument("--cache", type=Path, default=CACHE, help=f"缓存目录，默认 {CACHE}")
+    parser.add_argument("ids", nargs="*", type=str.upper, help="Figure IDs, e.g. E03 M11")
+    parser.add_argument("--list", action="store_true", help="List figures and sources offline")
+    parser.add_argument("--all", action="store_true", help="Select all figures")
+    parser.add_argument("--offline", action="store_true", help="Read only cached PDFs")
+    parser.add_argument("--cache", type=Path, default=CACHE, help=f"Cache directory (default {CACHE})")
+    parser.add_argument("--lang", choices=("en", "zh"), default="en", help="Language of the list and gallery")
     args = parser.parse_args()
     if args.ids and args.all:
-        parser.error("请使用图例编号或 --all 选择图例")
+        parser.error("Choose specific IDs or --all")
     if not (args.ids or args.list or args.all):
-        parser.error("请提供图例编号，或用 --list 查看清单")
+        parser.error("Specify figure IDs or use --list to browse")
     keys = list(dict.fromkeys(args.ids or figures))
     for key in keys:
         if key not in figures:
-            parser.error(f"未知图例 {key}，可用 --list 查看清单")
+            parser.error(f"Unknown figure {key}. Use --list to browse.")
     if args.list:
         for key in keys:
             f = figures[key]
             url = catalog["papers"][f["paper"]]["url"]
-            print(f"{key}  {f['heading']} · {f['name']} 图 {f['figure']}  {url}#page={f['page']}")
+            heading = f["heading"] if args.lang == "zh" else f["heading_en"]
+            print(f"{key}  {heading} · {caption(f, args.lang)}  {url}#page={f['page']}")
         return 0
 
     try:
         import pymupdf
     except ImportError:
-        parser.error('渲染需要 PyMuPDF，请运行 python3 -m pip install "PyMuPDF>=1.24.3"')
+        parser.error('Rendering requires PyMuPDF. Run python3 -m pip install "PyMuPDF>=1.24.3"')
 
     cache = args.cache.expanduser().resolve()
     papers = cache / "papers"
@@ -130,16 +154,16 @@ def main():
                     page = doc[f["page"] - 1]
                     clip = pymupdf.Rect(f["clip"])
                     if clip.is_empty or not page.rect.contains(clip):
-                        raise ValueError(f"{key} 裁剪区域超出页面")
+                        raise ValueError(f"{key} crop falls outside the page")
                     image = cache / (key + ".png")
                     page.get_pixmap(matrix=pymupdf.Matrix(4, 4), clip=clip).save(str(image))
-                    cards[key] = card(key, f, paper)
+                    cards[key] = card(key, f, paper, args.lang)
                     print(image, flush=True)
         except (OSError, HTTPException, RuntimeError, ValueError, IndexError) as exc:
             print(f"{', '.join(group)} · {exc} · {paper['url']}", file=sys.stderr)
     if cards:
         path = cache / ("index.html" if args.all else "selection.html")
-        html = gallery([cards[k] for k in keys if k in cards])
+        html = gallery([cards[k] for k in keys if k in cards], args.lang)
         path.write_text(html, encoding="utf-8")
         print(path)
     return int(len(cards) != len(keys))

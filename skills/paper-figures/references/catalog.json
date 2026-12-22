@@ -237,7 +237,9 @@
       ],
       "heading": "多路输入，共享主干",
       "read": "三种颜色从输入一直跟到中间序列。重复计算收在虚线框里，右侧用真实输出区分各个分支。",
-      "apply": "需要追踪同一来源经过合并、拆分后去了哪里时，给来源固定颜色，给操作固定形状。"
+      "apply": "需要追踪同一来源经过合并、拆分后去了哪里时，给来源固定颜色，给操作固定形状。",
+      "heading_en": "Shared backbone",
+      "note_en": "Track each input by color as it joins a shared sequence and branches into distinct outputs."
     },
     "A02": {
       "paper": "uniad",
@@ -252,7 +254,9 @@
       ],
       "heading": "沿决策方向组织依赖",
       "read": "底部括线把连续流程分成四段。末端规划器用单独的颜色标出，辅助输入沿主轴上下接入。",
-      "apply": "先放终点，再沿依赖倒推必经组件。用底部刻度分阶段，可以少画一层大框。"
+      "apply": "先放终点，再沿依赖倒推必经组件。用底部刻度分阶段，可以少画一层大框。",
+      "heading_en": "Planning dependencies",
+      "note_en": "Start from the final decision and work backward. Use a baseline to group the stages it depends on."
     },
     "A03": {
       "paper": "raft",
@@ -267,7 +271,9 @@
       ],
       "heading": "把迭代沿时间展开",
       "read": "顶部特征只计算一次，下方把更新过程展开成几步。横向状态线和逐步输入各走一条通道。",
-      "apply": "区分每轮更新的状态与全程复用的资源。省略中间轮次时，在相邻两步间注明重复条件。"
+      "apply": "区分每轮更新的状态与全程复用的资源。省略中间轮次时，在相邻两步间注明重复条件。",
+      "heading_en": "Iteration over time",
+      "note_en": "Draw reused features once above the steps that repeatedly update the state."
     },
     "A04": {
       "paper": "swin",
@@ -282,7 +288,9 @@
       ],
       "heading": "全局结构与局部放大",
       "read": "左侧按尺度压缩四个阶段，右侧放大相邻的两个模块。总览与细节共享名称和边界形状。",
-      "apply": "总图只保留接口、重复次数和关键变化。局部拆解对准一个真实模块，避免被看成新的阶段。"
+      "apply": "总图只保留接口、重复次数和关键变化。局部拆解对准一个真实模块，避免被看成新的阶段。",
+      "heading_en": "A stage in detail",
+      "note_en": "Link one stage of the full network to a magnified view of its internal blocks."
     },
     "A05": {
       "paper": "controlnet",
@@ -297,7 +305,9 @@
       ],
       "heading": "固定主干与可变支路",
       "read": "灰色主干保留原有层级，蓝色支路逐层对齐。锁符号与连线落点分别说明哪些组件固定、哪里注入信息。",
-      "apply": "适合展示插件或局部替换。线要落到被改变的接口，别让回传看起来像整条流程都被更新。"
+      "apply": "适合展示插件或局部替换。线要落到被改变的接口，别让回传看起来像整条流程都被更新。",
+      "heading_en": "Trainable branch",
+      "note_en": "Align the new branch with the frozen backbone and mark exactly where its outputs enter."
     },
     "A06": {
       "paper": "d4rt",
@@ -312,7 +322,9 @@
       ],
       "heading": "问题和场景对准同一输出",
       "read": "视频中的点、问题中的参数和输出轨迹用同色标记相连。编码和解码装置退到中间，让人一眼看清请求的含义。",
-      "apply": "当一条指令引用多个对象时，在输入和输出同时标出对应位置。保留能解释一次查询的最少字段。"
+      "apply": "当一条指令引用多个对象时，在输入和输出同时标出对应位置。保留能解释一次查询的最少字段。",
+      "heading_en": "Query and response",
+      "note_en": "Carry the same point and time markers from the query to the predicted output."
     },
     "A07": {
       "paper": "poet",
@@ -327,7 +339,9 @@
       ],
       "heading": "用同一条序列对齐多种输入",
       "read": "上方用色带划分已知条件和生成区。中间横排符号，底下的文字、图像和声音都对准自己的位置。",
-      "apply": "需要说明统一接口如何接收异构数据时，按位置布置转换器，保留输入和输出的方向差异。"
+      "apply": "需要说明统一接口如何接收异构数据时，按位置布置转换器，保留输入和输出的方向差异。",
+      "heading_en": "Multimodal sequence",
+      "note_en": "Align spans of tokens with the audio, text and images they encode."
     },
     "A08": {
       "paper": "genie",
@@ -342,7 +356,9 @@
       ],
       "heading": "两路编码，一处汇合",
       "read": "一叠输入分成上下两路，蓝色和黄色沿用到各自的中间表示。汇合后只剩一个橙色模块。",
-      "apply": "当两路来自同一输入时，先把分叉点画清。模块旁直接放它产出的对象，减少读者往返查图例。"
+      "apply": "当两路来自同一输入时，先把分叉点画清。模块旁直接放它产出的对象，减少读者往返查图例。",
+      "heading_en": "Two paths to one output",
+      "note_en": "Keep the branch point visible and show the representation each path produces before they meet."
     },
     "A09": {
       "paper": "dense",
@@ -357,7 +373,9 @@
       ],
       "heading": "跨层复用的弧线",
       "read": "主轴沿对角线前进。跨层连接从下方绕过，颜色和来源层保持一致，远近依赖一眼可分。",
-      "apply": "适合少量节点之间的密集复用关系。若线束已经遮住端点，改画局部例子或配一张邻接矩阵。"
+      "apply": "适合少量节点之间的密集复用关系。若线束已经遮住端点，改画局部例子或配一张邻接矩阵。",
+      "heading_en": "Feature reuse",
+      "note_en": "Route skip connections as nested arcs so their source and destination remain visible."
     },
     "A10": {
       "paper": "resnet",
@@ -372,7 +390,9 @@
       ],
       "heading": "固定接口，比较内部实现",
       "read": "两个模块并列，输入、输出与旁路的语法完全一致。宽度标注和内部层数直接暴露差异。",
-      "apply": "适合对照原模块与替换件。先对齐相同接口，再分配内部空间，黑白打印也能读懂。"
+      "apply": "适合对照原模块与替换件。先对齐相同接口，再分配内部空间，黑白打印也能读懂。",
+      "heading_en": "Identity shortcut",
+      "note_en": "Keep the input and output aligned to isolate what changes inside the block."
     },
     "R01": {
       "paper": "d4rt",
@@ -387,7 +407,9 @@
       ],
       "heading": "速度与质量的取舍",
       "read": "横轴用对数尺度容纳不同速度，点旁直标模型名。箭头说明两个方向，越界点另标数值。",
-      "apply": "画成本与质量时写清硬件、单位和优劣方向。若截断坐标，明确标出超界值。"
+      "apply": "画成本与质量时写清硬件、单位和优劣方向。若截断坐标，明确标出超界值。",
+      "heading_en": "Speed and accuracy",
+      "note_en": "Label methods near the points and show the scale on the speed axis explicitly."
     },
     "R02": {
       "paper": "debate",
@@ -402,7 +424,9 @@
       ],
       "heading": "从配对差值到总体关系",
       "read": "左图用线连接同一对象的两种条件，空心和实心区分端点。后两图展示差值与判断表现的关系。",
-      "apply": "配对有依据时才连线。保留差值方向和不确定性，图注交代误差线含义，拟合线只说明观察到的关系。"
+      "apply": "配对有依据时才连线。保留差值方向和不确定性，图注交代误差线含义，拟合线只说明观察到的关系。",
+      "heading_en": "Paired differences",
+      "note_en": "Link matched observations before showing their aggregate relationship."
     },
     "R03": {
       "paper": "resnet",
@@ -417,7 +441,9 @@
       ],
       "heading": "同一尺度下看趋势反转",
       "read": "左右两幅分别画普通网络与残差网络。颜色表示深度，线宽区分训练和验证，曲线末端直接标名。",
-      "apply": "比较两个版本时锁定坐标与线型。标出分叉或交叉的位置，保留不利区间，检查细线在缩印后是否可见。"
+      "apply": "比较两个版本时锁定坐标与线型。标出分叉或交叉的位置，保留不利区间，检查细线在缩印后是否可见。",
+      "heading_en": "A reversal over time",
+      "note_en": "Give the panels common axes and keep the encoding for model depth consistent."
     },
     "R04": {
       "paper": "gated",
@@ -432,7 +458,9 @@
       ],
       "heading": "从修改位置读到消融结果",
       "read": "左侧给五个位置编号，中间沿用相同颜色画相对基线的变化，右侧补充训练曲线。",
-      "apply": "先画干预位置，再画差值。原图中间和右侧的模型规模不同，迁移构图时把各面板的实验条件就近写明。"
+      "apply": "先画干预位置，再画差值。原图中间和右侧的模型规模不同，迁移构图时把各面板的实验条件就近写明。",
+      "heading_en": "Intervention and ablation",
+      "note_en": "Use the same identifiers for the location of an intervention and its measured effect."
     },
     "R05": {
       "paper": "genie",
@@ -447,7 +475,9 @@
       ],
       "heading": "从完整轨迹读到终点",
       "read": "左侧保留训练全程，中间把各规模的尾段汇总成点，右侧固定模型、改变批大小。",
-      "apply": "学习曲线与终点汇总并排时，标明末点还是尾窗均值。第三幅改变控制变量，应另给图例。"
+      "apply": "学习曲线与终点汇总并排时，标明末点还是尾窗均值。第三幅改变控制变量，应另给图例。",
+      "heading_en": "Training and endpoints",
+      "note_en": "Keep the trajectories next to the endpoint summaries for different scales."
     },
     "R06": {
       "paper": "var",
@@ -462,7 +492,9 @@
       ],
       "heading": "并排观察多项尺度关系",
       "read": "四幅小图以模型规模为共同横轴，黑点表示观测，虚线表示拟合。每个指标的方程放在对应面板内。",
-      "apply": "只有数据与问题都支持时才拟合。标记对数轴、拟合区间和单位，避免把外推段画成观测。"
+      "apply": "只有数据与问题都支持时才拟合。标记对数轴、拟合区间和单位，避免把外推段画成观测。",
+      "heading_en": "Scaling curves",
+      "note_en": "Use points for measurements and lines for fits in panels with comparable axes."
     },
     "R07": {
       "paper": "dense",
@@ -477,7 +509,9 @@
       ],
       "heading": "同一色标下比较关系矩阵",
       "read": "三个矩阵共用色标。三角留白体现连接方向，黑框与箭头标出末列的特殊角色。",
-      "apply": "先固定行列顺序和色标范围。区分结构上不适用、缺测与零值，连续量优先选亮度单调的色阶。"
+      "apply": "先固定行列顺序和色标范围。区分结构上不适用、缺测与零值，连续量优先选亮度单调的色阶。",
+      "heading_en": "Matrix comparisons",
+      "note_en": "Use one color scale across matrices and distinguish a blank cell from a measured zero."
     },
     "R08": {
       "paper": "brick",
@@ -492,7 +526,9 @@
       ],
       "heading": "把失败原因放在结果旁",
       "read": "每行固定一个输入，每列改变一个配置。碰撞与不稳定有各自的文字标签，符号辅助区分成败。",
-      "apply": "展示消融案例时保持视角一致，逐格写明失败判据。总体失败率另用完整样本计算。"
+      "apply": "展示消融案例时保持视角一致，逐格写明失败判据。总体失败率另用完整样本计算。",
+      "heading_en": "Failure modes",
+      "note_en": "Keep each input fixed across variants and mark the specific type of failure."
     },
     "R09": {
       "paper": "controlnet",
@@ -507,7 +543,9 @@
       ],
       "heading": "两种条件交叉比较",
       "read": "左边每行用微型结构图标识一个变体，上方各列区分提示条件。每个格子给出一组输出。",
-      "apply": "适合比较变体与输入条件的交互。保持每格样本数和选择规则一致，必要时单列失败输出。"
+      "apply": "适合比较变体与输入条件的交互。保持每格样本数和选择规则一致，必要时单列失败输出。",
+      "heading_en": "Two factors at once",
+      "note_en": "Label rows with the model variants and columns with the control inputs."
     },
     "R10": {
       "paper": "vggt",
@@ -522,7 +560,9 @@
       ],
       "heading": "把计算时间放回案例",
       "read": "每行从输入视图开始，随后是两种方法的同场景重建。耗时直接写在对应结果的角落。",
-      "apply": "视觉效果与成本同时重要时使用。对齐视角、标清测量条件，避免用少数案例代替整体分布。"
+      "apply": "视觉效果与成本同时重要时使用。对齐视角、标清测量条件，避免用少数案例代替整体分布。",
+      "heading_en": "Quality and runtime",
+      "note_en": "Compare outputs for the same scene and print each runtime alongside its result."
     },
     "M01": {
       "paper": "var",
@@ -537,7 +577,9 @@
       ],
       "heading": "让预测单位自己说明变化",
       "read": "左侧将文字和图像的逐项预测上下排列，右侧放大由粗到细的图像序列。同一只鸟贯穿两种视觉方案。",
-      "apply": "解释新方法改变了什么操作时，固定输入对象，改变图中最小处理单元的形状或排列。"
+      "apply": "解释新方法改变了什么操作时，固定输入对象，改变图中最小处理单元的形状或排列。",
+      "heading_en": "Two prediction units",
+      "note_en": "Reuse the same subject across both rows to show how the unit of prediction changes."
     },
     "M02": {
       "paper": "controlnet",
@@ -552,7 +594,9 @@
       ],
       "heading": "只给新增机制着色",
       "read": "左右保留同一个模块和输入位置。右侧多出的条件支路用蓝色虚线收拢，锁符号标出保留部分。",
-      "apply": "局部改动优先画一对最小示例。读者应能指出新增信号从哪里来、在哪里改变原输出。"
+      "apply": "局部改动优先画一对最小示例。读者应能指出新增信号从哪里来、在哪里改变原输出。",
+      "heading_en": "New conditioning path",
+      "note_en": "Keep the shared components fixed and use color to isolate the new signal."
     },
     "M03": {
       "paper": "brick",
@@ -567,7 +611,9 @@
       ],
       "heading": "用一次失败讲清回退",
       "read": "上排解释对象如何表示和学习，下排按时间展开一次生成。碰撞、重采样与回退都落在具体步骤上。",
-      "apply": "只有错误会改变下一步动作时，才把失败画进主线。用一个可追踪对象说明触发条件、回退范围和停止判据。"
+      "apply": "只有错误会改变下一步动作时，才把失败画进主线。用一个可追踪对象说明触发条件、回退范围和停止判据。",
+      "heading_en": "Rollback after failure",
+      "note_en": "Show the failed placement, the state restored and the point where construction resumes."
     },
     "M04": {
       "paper": "swin",
@@ -582,7 +628,9 @@
       ],
       "heading": "让相邻状态解释操作",
       "read": "同一底图上只移动窗口边界。左右相邻两层和一根箭头就能说明跨窗口交互从何而来。",
-      "apply": "当贡献是重排、移位或重新分组时，保持对象位置不动，突出边界或归属关系的变化。"
+      "apply": "当贡献是重排、移位或重新分组时，保持对象位置不动，突出边界或归属关系的变化。",
+      "heading_en": "Moving windows",
+      "note_en": "Keep the underlying grid fixed so a shift in boundaries explains the operation."
     },
     "M05": {
       "paper": "vggt",
@@ -597,7 +645,9 @@
       ],
       "heading": "用一个主场景展示能力",
       "read": "左侧是一组输入视角，中间把重建场景放大，右侧用虚线对准不同输出和相机位置。",
-      "apply": "适合论文首页。挑能同时解释输入、核心产物和用途的案例，最重要的产物占据最大面积。"
+      "apply": "适合论文首页。挑能同时解释输入、核心产物和用途的案例，最重要的产物占据最大面积。",
+      "heading_en": "One scene, many outputs",
+      "note_en": "Align multiple input views with the reconstruction they produce."
     },
     "M06": {
       "paper": "uniad",
@@ -612,7 +662,9 @@
       ],
       "heading": "并排展示不同的组织方式",
       "read": "同一套符号从单任务、多任务过渡到三种端到端设计。规划器位置保持稳定，新增依赖用颜色标出。",
-      "apply": "介绍方法家族时，保持共同端点与组件名，把篇幅留给连接方式的变化。分类结构不暗示性能排序。"
+      "apply": "介绍方法家族时，保持共同端点与组件名，把篇幅留给连接方式的变化。分类结构不暗示性能排序。",
+      "heading_en": "Three system designs",
+      "note_en": "Keep task symbols stable as the links between perception and planning change."
     },
     "M07": {
       "paper": "poet",
@@ -627,7 +679,9 @@
       ],
       "heading": "从多种输入展开任务范围",
       "read": "左侧不同输入汇入同一个模型，右侧按任务向外展开。最右侧把多样样例集中排布。",
-      "apply": "适合展示一套方法覆盖多种任务。按任务分组示例，避免汇入同一模型的连线暗示所有输入都必须同时提供。"
+      "apply": "适合展示一套方法覆盖多种任务。按任务分组示例，避免汇入同一模型的连线暗示所有输入都必须同时提供。",
+      "heading_en": "A family of tasks",
+      "note_en": "Arrange supported inputs and outputs around the same model without implying every input is required."
     },
     "M08": {
       "paper": "maskrcnn",
@@ -642,7 +696,9 @@
       ],
       "heading": "让中间对象替代流程标签",
       "read": "首尾是同一幅图，中间只画区域、对齐和分支。读者沿着同一个目标就能找到新增的分割输出。",
-      "apply": "当输入到输出可以逐项对应时，展示关键中间对象，省去对理解转换没有帮助的执行细节。"
+      "apply": "当输入到输出可以逐项对应时，展示关键中间对象，省去对理解转换没有帮助的执行细节。",
+      "heading_en": "Intermediate objects",
+      "note_en": "Follow one instance through feature extraction, region selection and mask prediction."
     },
     "M09": {
       "paper": "var",
@@ -657,7 +713,9 @@
       ],
       "heading": "分阶段展示共享表示",
       "read": "竖虚线分开两次训练。左侧解释多尺度表示怎样得到，右侧展示这些表示怎样变成下一阶段的预测单元。",
-      "apply": "先画清阶段间传递的对象，再补充各自的动作。两边保留相同层级、顺序与标识。"
+      "apply": "先画清阶段间传递的对象，再补充各自的动作。两边保留相同层级、顺序与标识。",
+      "heading_en": "Stage boundaries",
+      "note_en": "Align representations on either side of the boundary between training stages."
     },
     "M10": {
       "paper": "taskonomy",
@@ -672,7 +730,9 @@
       ],
       "heading": "从观测关系到结构化输出",
       "read": "前两步保持任务与样例的位置，再把关系压缩成矩阵，最后展示由矩阵求出的任务图。",
-      "apply": "适合解释如何从多次比较中建立关系图。为最终边注明筛选依据，别把统计关联误画成执行顺序。"
+      "apply": "适合解释如何从多次比较中建立关系图。为最终边注明筛选依据，别把统计关联误画成执行顺序。",
+      "heading_en": "From observations to a graph",
+      "note_en": "Trace one relationship from a pairwise comparison through a matrix to an edge."
     },
     "M11": {
       "paper": "vol",
@@ -687,7 +747,9 @@
       ],
       "heading": "主线、工具与智能体回路",
       "read": "左侧把同一个对象分解再组合，右侧三个智能体围成内环。工具沿底边排开，橙色外环连接实际调用与返回。",
-      "apply": "适合长流程。用横向主线表示对象的变化，把频繁交互收在发生的位置。保留停止条件，减少环内文字。"
+      "apply": "适合长流程。用横向主线表示对象的变化，把频繁交互收在发生的位置。保留停止条件，减少环内文字。",
+      "heading_en": "Agents and tools",
+      "note_en": "Separate preparation from repeated interaction and place tools next to their callers."
     },
     "M12": {
       "paper": "siggraph",
@@ -702,7 +764,9 @@
       ],
       "heading": "用两条反向路径解释优化",
       "read": "黑色箭头沿水平方向送出图像，蓝色箭头反向传递梯度。上下两条弧线共用中间对象，回路只占画面中段。",
-      "apply": "先画一条可独立读通的前向路径，再补回传。借用到软件图时，明确返回的是评审意见、状态还是控制信号。"
+      "apply": "先画一条可独立读通的前向路径，再补回传。借用到软件图时，明确返回的是评审意见、状态还是控制信号。",
+      "heading_en": "Forward and backward paths",
+      "note_en": "Use two directions to show the forward rendering pass and the return of gradients."
     },
     "M13": {
       "paper": "oracle",
@@ -717,7 +781,9 @@
       ],
       "heading": "让初稿和定稿同时可见",
       "read": "同一个字的输入、初译、精修结果沿一条基线排列。两块浅色区域只包住变换过程，中间结果留在两者之间。",
-      "apply": "适合生成后复核。把可供检查的中间产物画在阶段交界处，让读者看清第二阶段接手时还缺什么。"
+      "apply": "适合生成后复核。把可供检查的中间产物画在阶段交界处，让读者看清第二阶段接手时还缺什么。",
+      "heading_en": "Draft and revision",
+      "note_en": "Keep an initial translation in view next to the refined version."
     },
     "M14": {
       "paper": "nsaacl",
@@ -732,7 +798,9 @@
       ],
       "heading": "三种操作与三张对应图",
       "read": "左侧将同一序列送入压缩、选择和滑窗三条路径，再汇合成输出。右侧三张等宽矩阵揭示各路径实际覆盖的范围。",
-      "apply": "并行流程除了标名字，还可以画每条路径保留了哪些对象。用固定位置或编号把分支与右侧证据逐一配对。"
+      "apply": "并行流程除了标名字，还可以画每条路径保留了哪些对象。用固定位置或编号把分支与右侧证据逐一配对。",
+      "heading_en": "Parallel branches",
+      "note_en": "Pair each attention branch with a matrix showing which positions it covers."
     },
     "M15": {
       "paper": "culture",
@@ -747,7 +815,9 @@
       ],
       "heading": "同一个输入，三种处理路线",
       "read": "同一张照片向右分出三行。第二、三行共享改写后的描述，随后分别编辑或检索，输出在最右列对齐。",
-      "apply": "比较互斥方案时分行排布，固定共享步骤的列位置，变化从哪一列开始就在那里强调。各行独立结束，避免画成串行。"
+      "apply": "比较互斥方案时分行排布，固定共享步骤的列位置，变化从哪一列开始就在那里强调。各行独立结束，避免画成串行。",
+      "heading_en": "Alternative pipelines",
+      "note_en": "Give each route its own row and align the operations common to several routes."
     },
     "E01": {
       "paper": "2612.27311v1",
@@ -762,7 +832,9 @@
       ],
       "heading": "一次改进与多轮取舍",
       "read": "环形四步围住持久记录，底部的版本线保留未采纳、搁置和被替代的分支。",
-      "apply": "把一次迭代和多轮历史分开画。先读主线上的保留版本，再看支路在哪一轮退出。"
+      "apply": "把一次迭代和多轮历史分开画。先读主线上的保留版本，再看支路在哪一轮退出。",
+      "heading_en": "One round and its history",
+      "note_en": "Separate the actions in one round from the history of accepted, deferred and discarded changes."
     },
     "E02": {
       "paper": "2612.32345v1",
@@ -777,7 +849,9 @@
       ],
       "heading": "一棵树串起四个智能体",
       "read": "上排从父节点向右读到提案筛选，下排折回执行、评估与更新。最左侧一棵树同时标出起点和新节点。",
-      "apply": "把折返点交给具体的入选提案。回程只画入选后的执行产物。用同一编号标明它如何成为子节点。"
+      "apply": "把折返点交给具体的入选提案。回程只画入选后的执行产物。用同一编号标明它如何成为子节点。",
+      "heading_en": "Tree search with four agents",
+      "note_en": "Read across the proposals, then follow the selected plan back to a new node in the same tree."
     },
     "E03": {
       "paper": "2610.35434v1",
@@ -792,7 +866,9 @@
       ],
       "heading": "用同一份改动讲清六步循环",
       "read": "中间沿环读操作，左边读搜索历史与独立评审，右边沿 Link geometry 追踪故障、脚本改动和验证。",
-      "apply": "先排三个能对得上的对象，再把它们贴近对应动作。让历史树在做选择的位置接入，给停止条件留位置。"
+      "apply": "先排三个能对得上的对象，再把它们贴近对应动作。让历史树在做选择的位置接入，给停止条件留位置。",
+      "heading_en": "A six-step revision",
+      "note_en": "Trace a single geometry error from diagnosis through a proposed edit to verification next to the loop."
     },
     "E04": {
       "paper": "2610.35434v1",
@@ -807,7 +883,9 @@
       ],
       "heading": "用双环讲清两个修改对象",
       "read": "左环更新元技能，右环更新任务技能。交点连到真实的文件结构，左侧用小图概括以往做法。",
-      "apply": "只有两个过程共享一个明确对象时才用双环。首页突出核心变化，预算、评审和回退在方法图展开。"
+      "apply": "只有两个过程共享一个明确对象时才用双环。首页突出核心变化，预算、评审和回退在方法图展开。",
+      "heading_en": "Two optimization targets",
+      "note_en": "Use the shared artifact at the intersection to explain what the two loops have in common."
     },
     "E05": {
       "paper": "2611.36706v2",
@@ -822,7 +900,9 @@
       ],
       "heading": "拆开执行与跨轮优化",
       "read": "上层展示一轮记忆读写与回答，下层展开诊断、修改和验证。下方保留的一对参数与配置决定下轮起点。",
-      "apply": "沿下排先标出可修改的部分，再从保留的版本连回上层。冻结组件在它被使用的位置直接标识。"
+      "apply": "沿下排先标出可修改的部分，再从保留的版本连回上层。冻结组件在它被使用的位置直接标识。",
+      "heading_en": "Execution and learning",
+      "note_en": "Distinguish a single memory operation from changes to the policy and harness across rounds."
     },
     "E06": {
       "paper": "2612.20375v2",
@@ -837,7 +917,9 @@
       ],
       "heading": "跨任务更新回到谁手里",
       "read": "上半部是当前任务，底部是作者提出的跨任务改进设计。外侧回线各自指向方法或语义资源的归属组件。",
-      "apply": "用位置区分当前执行和跨任务发布。标清审批范围与写入目标，区分已实现的路径和方案设计。"
+      "apply": "用位置区分当前执行和跨任务发布。标清审批范围与写入目标，区分已实现的路径和方案设计。",
+      "heading_en": "Changes across tasks",
+      "note_en": "Route approved changes back to the owning component and label the proposed cross-task design."
     },
     "E07": {
       "paper": "2612.20375v2",
@@ -852,7 +934,9 @@
       ],
       "heading": "从系统总图放大执行与复核",
       "read": "沿用总图的组件名和颜色。把执行器横向展开，方法、记录、检查意见和业务规则从不同端口进出。",
-      "apply": "沿用总图的外部接口。把复核建议送回执行器，单独标出只读的会话外审查，避免暗示复核方可直接写入。"
+      "apply": "沿用总图的外部接口。把复核建议送回执行器，单独标出只读的会话外审查，避免暗示复核方可直接写入。",
+      "heading_en": "An expanded subsystem",
+      "note_en": "Reuse component names from the overview and separate read-only review from execution."
     },
     "E08": {
       "paper": "2612.12580v1",
@@ -867,7 +951,9 @@
       ],
       "heading": "推理时改记忆，训练时改策略",
       "read": "最上方的入学、兴趣和转学记录对应左下两棵记忆树。右侧训练过程只通过底部的策略更新线接回左侧。",
-      "apply": "并排画更新前后的同一对象，固定未变字段的位置。回线标明更新载体和生效时机，区分数据与策略。"
+      "apply": "并排画更新前后的同一对象，固定未变字段的位置。回线标明更新载体和生效时机，区分数据与策略。",
+      "heading_en": "Memory and policy updates",
+      "note_en": "Align the two versions of the memory tree and identify the policy returned by training."
     },
     "E09": {
       "paper": "2611.25429v1",
@@ -882,7 +968,9 @@
       ],
       "heading": "让一条漏执行的指令成为主角",
       "read": "左边第 34 步未做币种换算，中间逐条对照指令与轨迹，右侧据此选择修订方向。未遵循和未覆盖分开标记。",
-      "apply": "用一个失败贯穿指令、执行和诊断。固定编号和短语，区分没有执行机会与有机会却未执行，避免把猜测画成根因。"
+      "apply": "用一个失败贯穿指令、执行和诊断。固定编号和短语，区分没有执行机会与有机会却未执行，避免把猜测画成根因。",
+      "heading_en": "An omitted instruction",
+      "note_en": "Match each instruction to execution steps and distinguish a missed step from one that never applied."
     },
     "E10": {
       "paper": "2612.17171v1",
@@ -897,7 +985,9 @@
       ],
       "heading": "在失败分叉处放大一次干预",
       "read": "上方的共同前缀在结果页分叉。放大镜把读者带到下方的开关对照，右侧再展示新任务上的采纳判断。",
-      "apply": "选中一处真实分叉。按同一个状态对齐两条路径，分别说明局部测试和后续采纳依据。"
+      "apply": "选中一处真实分叉。按同一个状态对齐两条路径，分别说明局部测试和后续采纳依据。",
+      "heading_en": "Testing a local edit",
+      "note_en": "Enlarge the point where execution diverges and compare two actions from the same state."
     },
     "E11": {
       "paper": "2612.21750v1",
@@ -912,7 +1002,9 @@
       ],
       "heading": "一条修订链连接方法与证据",
       "read": "上方三种角色与修订历史相连，下方把选中方案对应到分组差值与同一段文字的前后变化。",
-      "apply": "把方案名称贯穿流程、结果行和样例。分清相对增益与绝对分数，只有来源可核对时才把数字放进总览。"
+      "apply": "把方案名称贯穿流程、结果行和样例。分清相对增益与绝对分数，只有来源可核对时才把数字放进总览。",
+      "heading_en": "A revision and its evidence",
+      "note_en": "Use one schedule label across the revision history, grouped differences and example text."
     },
     "E12": {
       "paper": "2612.27311v1",
@@ -927,7 +1019,9 @@
       ],
       "heading": "区分全部尝试与保留路径",
       "read": "上排浅点表示其他测量，连线只串起延续的配置。下排用对齐的调度条带解释一次重叠执行改动。",
-      "apply": "保留未入选尝试，分开硬件与负载条件。局部调度示意注明非等比例，实测数值与示意长度分开读。"
+      "apply": "保留未入选尝试，分开硬件与负载条件。局部调度示意注明非等比例，实测数值与示意长度分开读。",
+      "heading_en": "Trials and retained changes",
+      "note_en": "Keep other measurements visible behind the path connecting retained configurations."
     }
   }
 }
