@@ -1,0 +1,3 @@
+interface:
+  display_name: "论文绘图 · 架构、实验与方法"
+  short_description: "绘制架构图、方法总览与实验图，可参考顶会获奖论文和近期智能体系统原图"
