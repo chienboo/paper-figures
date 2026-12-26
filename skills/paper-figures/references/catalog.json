@@ -236,10 +236,10 @@
         254.0
       ],
       "heading": "多路输入，共享主干",
-      "read": "三种颜色从输入一直跟到中间序列。重复计算收在虚线框里，右侧用真实输出区分各个分支。",
-      "apply": "需要追踪同一来源经过合并、拆分后去了哪里时，给来源固定颜色，给操作固定形状。",
+      "read": "三路图像各有一种颜色。一个长框覆盖全部帧，三个短框各覆盖一帧，外层虚线标出两种注意力一起重复的范围。",
+      "apply": "用位置和颜色跟踪同一来源，给重复范围标次数。保留能解释运算范围的边界。",
       "heading_en": "Shared backbone",
-      "note_en": "Track each input by color as it joins a shared sequence and branches into distinct outputs."
+      "note_en": "Track each view by color. One long block spans all frames, three short blocks separate them, and a dashed outline marks what repeats."
     },
     "A02": {
       "paper": "uniad",
@@ -545,7 +545,7 @@
       "read": "左边每行用微型结构图标识一个变体，上方各列区分提示条件。每个格子给出一组输出。",
       "apply": "适合比较变体与输入条件的交互。保持每格样本数和选择规则一致，必要时单列失败输出。",
       "heading_en": "Two factors at once",
-      "note_en": "Label rows with the model variants and columns with the control inputs."
+      "note_en": "Keep the same control image. Compare model variants by row and text prompts by column."
     },
     "R10": {
       "paper": "vggt",
@@ -593,10 +593,10 @@
         187.0
       ],
       "heading": "只给新增机制着色",
-      "read": "左右保留同一个模块和输入位置。右侧多出的条件支路用蓝色虚线收拢，锁符号标出保留部分。",
-      "apply": "局部改动优先画一对最小示例。读者应能指出新增信号从哪里来、在哪里改变原输出。",
+      "read": "左右两图的原模块位置相同。右图的锁标出冻结部分，蓝色虚线圈出可训练支路。两个加号标明条件信号在哪里进入、支路结果在哪里加回。",
+      "apply": "对齐共同接口，用强调色跟踪新增信号。只在确实相加的位置画加号。",
       "heading_en": "New conditioning path",
-      "note_en": "Keep the shared components fixed and use color to isolate the new signal."
+      "note_en": "Align the original blocks. Use a lock for frozen weights and mark both additions along the new conditioning path."
     },
     "M03": {
       "paper": "brick",
@@ -628,7 +628,7 @@
       ],
       "heading": "让相邻状态解释操作",
       "read": "同一底图上只移动窗口边界。左右相邻两层和一根箭头就能说明跨窗口交互从何而来。",
-      "apply": "当贡献是重排、移位或重新分组时，保持对象位置不动，突出边界或归属关系的变化。",
+      "apply": "重新分组时让对象留在原位，移动边界。重排时固定名次，连线跟踪同一对象。",
       "heading_en": "Moving windows",
       "note_en": "Keep the underlying grid fixed so a shift in boundaries explains the operation."
     },
@@ -779,11 +779,11 @@
         482.0,
         161.0
       ],
-      "heading": "让初稿和定稿同时可见",
-      "read": "同一个字的输入、初译、精修结果沿一条基线排列。两块浅色区域只包住变换过程，中间结果留在两者之间。",
+      "heading": "对齐原始字形、初步释读和精修结果",
+      "read": "甲骨文字形、初步释读的字形和精修结果沿同一条基线排列。两个扩散过程分别用浅绿和浅蓝分组，中间字形留在两组之间。",
       "apply": "适合生成后复核。把可供检查的中间产物画在阶段交界处，让读者看清第二阶段接手时还缺什么。",
-      "heading_en": "Draft and revision",
-      "note_en": "Keep an initial translation in view next to the refined version."
+      "heading_en": "Glyph decipherment and refinement",
+      "note_en": "Align the oracle bone glyph with its initial decipherment and the refined character."
     },
     "M14": {
       "paper": "nsaacl",
@@ -797,10 +797,10 @@
         207.0
       ],
       "heading": "三种操作与三张对应图",
-      "read": "左侧将同一序列送入压缩、选择和滑窗三条路径，再汇合成输出。右侧三张等宽矩阵揭示各路径实际覆盖的范围。",
-      "apply": "并行流程除了标名字，还可以画每条路径保留了哪些对象。用固定位置或编号把分支与右侧证据逐一配对。",
-      "heading_en": "Parallel branches",
-      "note_en": "Pair each attention branch with a matrix showing which positions it covers."
+      "read": "压缩、选择和滑窗三路结果汇合成一个输出。虚线从压缩注意力分数指向选块操作，右侧三张掩码分别显示各路覆盖的位置。",
+      "apply": "把每条分支保留的对象画出来。若一条分支的结果参与另一条分支的选择，标出这条依赖。",
+      "heading_en": "Branch dependencies",
+      "note_en": "Pair each branch with its mask. Follow the dashed arrow from compressed attention scores to block selection."
     },
     "M15": {
       "paper": "culture",

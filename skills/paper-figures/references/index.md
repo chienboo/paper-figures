@@ -1,8 +1,24 @@
 # Figure index
 
-Open the linked PDF page to inspect a figure. To compare two crops locally, run `python3 scripts/figures.py E03 M11` in the [skill directory](../SKILL.md).
+[Architecture](#architecture) · [Method overviews](#method-overviews) · [Agent systems](#agent-systems) · [Results](#results) · [构图与改图](diagram-review.md)
 
-[Architecture](#architecture) · [Method overviews](#method-overviews) · [Results](#results) · [Agent systems](#agent-systems)
+Choose by the relationship you need to show. For example, compare A03 with M03 for repeated updates versus rollback, or M14 with M15 for cooperating branches versus alternative routes. Open the cited PDF page or the local crop before describing what is visible. A, M and R link to main conference award records. E identifies a dated edition of a systems preprint or report.
+
+## Find and inspect originals
+
+Run these commands from the [skill directory](../SKILL.md). The [reference tool](../scripts/figures.py) retrieves source figures for comparison. The [PDF proof tool](../scripts/proof.py) renders your own finished figure at print width.
+
+```sh
+python3 scripts/figures.py --search 回退 --lang zh
+python3 scripts/figures.py --search branch
+python3 scripts/figures.py M14 M15
+```
+
+`--search` and `--list` only list entries and work offline with Python 3.10+. Search matches a substring of the ID, title, conference or bilingual notes. Supply IDs alone to compare the selected figures. Open the printed PNG paths or `selection.html`. Cached crops can also be read directly, for example `~/.cache/paper-figures/M14.png`.
+
+Rendering uses PyMuPDF 1.24.3+. If you use a private environment such as `~/.cache/paper-figures/venv`, run both tools with its Python. `--cache DIR` changes the gallery location. `--offline` reads only PDFs already in `DIR/papers/`. `--all` builds `index.html`. Partial success writes `partial.html` and returns a nonzero status. A checksum mismatch means the file differs from the [cited edition](catalog.json). Open the paper and verify the figure before using a different edition.
+
+Credit the original authors and check the terms for reuse or adaptation. When a reference only informed a layout, describe the specific idea borrowed and identify the new diagram as your own work.
 
 ## Architecture
 
@@ -10,7 +26,7 @@ Conference links lead to the award announcements. [中文详解](architecture.md
 
 | ID | Source | Design note |
 | --- | --- | --- |
-| A01 | [VGGT · Fig. 2](https://openaccess.thecvf.com/content/CVPR2025/papers/Wang_VGGT_Visual_Geometry_Grounded_Transformer_CVPR_2025_paper.pdf#page=3)<br>[CVPR 2025](https://www.thecvf.com/?page_id=413#CVPRBest) | Track each input by color as it joins a shared sequence and branches into distinct outputs. |
+| A01 | [VGGT · Fig. 2](https://openaccess.thecvf.com/content/CVPR2025/papers/Wang_VGGT_Visual_Geometry_Grounded_Transformer_CVPR_2025_paper.pdf#page=3)<br>[CVPR 2025](https://www.thecvf.com/?page_id=413#CVPRBest) | Track each view by color. One long block spans all frames, three short blocks separate them, and a dashed outline marks what repeats. |
 | A02 | [UniAD · Fig. 2](https://openaccess.thecvf.com/content/CVPR2023/papers/Hu_Planning-Oriented_Autonomous_Driving_CVPR_2023_paper.pdf#page=3)<br>[CVPR 2023](https://www.thecvf.com/?page_id=413#CVPRBest) | Start from the final decision and work backward. Use a baseline to group the stages it depends on. |
 | A03 | [RAFT · Fig. 1](https://arxiv.org/pdf/2003.12039v3#page=2)<br>[ECCV 2020](https://www.thecvf.com/?page_id=413#ECCVBest) | Draw reused features once above the steps that repeatedly update the state. |
 | A04 | [Swin Transformer · Fig. 3](https://arxiv.org/pdf/2103.14030v2#page=4)<br>[ICCV 2021](https://www.thecvf.com/?page_id=413#ICCVBest) | Link one stage of the full network to a magnified view of its internal blocks. |
@@ -28,7 +44,7 @@ Conference links lead to the award announcements. [中文详解](overview.md)
 | ID | Source | Design note |
 | --- | --- | --- |
 | M01 | [VAR · Fig. 2](https://arxiv.org/pdf/2404.02905v2#page=2)<br>[NeurIPS 2024](https://blog.neurips.cc/2024/12/10/announcing-the-neurips-2024-best-paper-awards/) | Reuse the same subject across both rows to show how the unit of prediction changes. |
-| M02 | [ControlNet · Fig. 2](https://arxiv.org/pdf/2302.05543v3#page=3)<br>[ICCV 2023](https://www.thecvf.com/?page_id=413#ICCVBest) | Keep the shared components fixed and use color to isolate the new signal. |
+| M02 | [ControlNet · Fig. 2](https://arxiv.org/pdf/2302.05543v3#page=3)<br>[ICCV 2023](https://www.thecvf.com/?page_id=413#ICCVBest) | Align the original blocks. Use a lock for frozen weights and mark both additions along the new conditioning path. |
 | M03 | [BrickGPT · Fig. 3](https://openaccess.thecvf.com/content/ICCV2025/papers/Pun_Generating_Physically_Stable_and_Buildable_Brick_Structures_from_Text_ICCV_2025_paper.pdf#page=4)<br>[ICCV 2025](https://www.thecvf.com/?page_id=413#ICCVBest) | Show the failed placement, the state restored and the point where construction resumes. |
 | M04 | [Swin Transformer · Fig. 2](https://arxiv.org/pdf/2103.14030v2#page=2)<br>[ICCV 2021](https://www.thecvf.com/?page_id=413#ICCVBest) | Keep the underlying grid fixed so a shift in boundaries explains the operation. |
 | M05 | [VGGT · Fig. 1](https://openaccess.thecvf.com/content/CVPR2025/papers/Wang_VGGT_Visual_Geometry_Grounded_Transformer_CVPR_2025_paper.pdf#page=1)<br>[CVPR 2025](https://www.thecvf.com/?page_id=413#CVPRBest) | Align multiple input views with the reconstruction they produce. |
@@ -39,8 +55,8 @@ Conference links lead to the award announcements. [中文详解](overview.md)
 | M10 | [Taskonomy · Fig. 2](https://arxiv.org/pdf/1804.08328v2#page=3)<br>[CVPR 2018](https://www.thecvf.com/?page_id=413#CVPRBest) | Trace one relationship from a pairwise comparison through a matrix to an edge. |
 | M11 | [NLI4VolVis · Fig. 2](https://arxiv.org/pdf/2507.12621v1#page=3)<br>[IEEE VIS 2025](https://ieeevis.org/year/2025/info/awards/best-paper-awards) | Separate preparation from repeated interaction and place tools next to their callers. |
 | M12 | [3D Gaussian Splatting · Fig. 2](https://arxiv.org/pdf/2308.04079v1#page=5)<br>[SIGGRAPH 2023](https://s2023.siggraph.org/siggraph-2023-conference-commemorates-50-years-of-innovations-with-growth-in-contributed-works-and-in-person-attendees/index.html) | Use two directions to show the forward rendering pass and the return of gradients. |
-| M13 | [OBSD · Fig. 2](https://aclanthology.org/2024.acl-long.831.pdf#page=4)<br>[ACL 2024](https://2024.aclweb.org/program/best_papers/) | Keep an initial translation in view next to the refined version. |
-| M14 | [Native Sparse Attention · Fig. 2](https://aclanthology.org/2025.acl-long.1126.pdf#page=3)<br>[ACL 2025](https://2025.aclweb.org/program/awards/) | Pair each attention branch with a matrix showing which positions it covers. |
+| M13 | [OBSD · Fig. 2](https://aclanthology.org/2024.acl-long.831.pdf#page=4)<br>[ACL 2024](https://2024.aclweb.org/program/best_papers/) | Align the oracle bone glyph with its initial decipherment and the refined character. |
+| M14 | [Native Sparse Attention · Fig. 2](https://aclanthology.org/2025.acl-long.1126.pdf#page=3)<br>[ACL 2025](https://2025.aclweb.org/program/awards/) | Pair each branch with its mask. Follow the dashed arrow from compressed attention scores to block selection. |
 | M15 | [Image Transcreation · Fig. 2](https://aclanthology.org/2024.emnlp-main.573.pdf#page=3)<br>[EMNLP 2024](https://2024.emnlp.org/program/best_papers/) | Give each route its own row and align the operations common to several routes. |
 
 ## Results
@@ -57,7 +73,7 @@ Conference links lead to the award announcements. [中文详解](results.md)
 | R06 | [VAR · Fig. 5](https://arxiv.org/pdf/2404.02905v2#page=8)<br>[NeurIPS 2024](https://blog.neurips.cc/2024/12/10/announcing-the-neurips-2024-best-paper-awards/) | Use points for measurements and lines for fits in panels with comparable axes. |
 | R07 | [DenseNet · Fig. 5](https://openaccess.thecvf.com/content_cvpr_2017/papers/Huang_Densely_Connected_Convolutional_CVPR_2017_paper.pdf#page=8)<br>[CVPR 2017](https://www.thecvf.com/?page_id=413#CVPRBest) | Use one color scale across matrices and distinguish a blank cell from a measured zero. |
 | R08 | [BrickGPT · Fig. 6](https://openaccess.thecvf.com/content/ICCV2025/papers/Pun_Generating_Physically_Stable_and_Buildable_Brick_Structures_from_Text_ICCV_2025_paper.pdf#page=8)<br>[ICCV 2025](https://www.thecvf.com/?page_id=413#ICCVBest) | Keep each input fixed across variants and mark the specific type of failure. |
-| R09 | [ControlNet · Fig. 8](https://arxiv.org/pdf/2302.05543v3#page=7)<br>[ICCV 2023](https://www.thecvf.com/?page_id=413#ICCVBest) | Label rows with the model variants and columns with the control inputs. |
+| R09 | [ControlNet · Fig. 8](https://arxiv.org/pdf/2302.05543v3#page=7)<br>[ICCV 2023](https://www.thecvf.com/?page_id=413#ICCVBest) | Keep the same control image. Compare model variants by row and text prompts by column. |
 | R10 | [VGGT · Fig. 3](https://openaccess.thecvf.com/content/CVPR2025/papers/Wang_VGGT_Visual_Geometry_Grounded_Transformer_CVPR_2025_paper.pdf#page=4)<br>[CVPR 2025](https://www.thecvf.com/?page_id=413#CVPRBest) | Compare outputs for the same scene and print each runtime alongside its result. |
 
 ## Agent systems

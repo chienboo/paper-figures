@@ -1,11 +1,14 @@
-"""Check localized previews and the reproducible README example offline."""
+"""Check that a portable skill keeps its guides and figure assets in sync."""
+from html import escape
 import json
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import sys
 import tempfile
 import unittest
+from urllib.parse import unquote, urlsplit
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -18,19 +21,77 @@ class PresentationTests(unittest.TestCase):
     def test_index_and_gallery(self):
         index = (SKILL / "references" / "index.md").read_text(encoding="utf-8")
         catalog = json.loads(figures.CATALOG.read_text(encoding="utf-8"))
-        for key, f in catalog["figures"].items():
+        entries = re.findall(r"^\| ([AMRE]\d+) \| (.*) \|$", index, re.M)
+        self.assertCountEqual([key for key, _ in entries], catalog["figures"].keys())
+        for key, row in entries:
             with self.subTest(key=key):
+                f = catalog["figures"][key]
                 paper = catalog["papers"][f["paper"]]
-                self.assertIn(f"| {key} |", index)
-                self.assertIn(paper["url"] + "#page=" + str(f["page"]), index)
-                en = figures.gallery([figures.card(key, f, paper)])
-                zh = figures.gallery([figures.card(key, f, paper, "zh")], "zh")
-                self.assertIn('lang="en"', en)
-                self.assertIn('lang="zh-CN"', zh)
-                self.assertIn(f["heading_en"], en)
-                self.assertIn(f["heading"], zh)
-                self.assertIn(f["note_en"], index)
-                self.assertIn(f["note_en"], en)
+                url = f"{paper['url']}#page={f['page']}"
+                label = f"{f['name']} · Fig. {f['figure']}"
+                self.assertIn(f"[{label}]({url})", row)
+                venue = (paper["version_date"] if key.startswith("E")
+                         else f"[{paper['conf']}]({paper['award']})")
+                self.assertIn(venue, row)
+                self.assertIn(f["note_en"], row)
+                for lang, code, fields in (
+                    ("en", "en", ("heading_en", "note_en")),
+                    ("zh", "zh-CN", ("heading", "read", "apply")),
+                ):
+                    html = figures.gallery([figures.card(key, f, paper, lang)], lang)
+                    self.assertIn(f'lang="{code}"', html)
+                    self.assertIn(f'id="{key}"', html)
+                    self.assertIn(f'src="{key}.png"', html)
+                    self.assertIn(f'href="{escape(url)}"', html)
+                    for field in fields:
+                        self.assertIn(escape(f[field]), html)
+
+    def test_portable_links(self):
+        # Skill resources must resolve even when installed without the repo.
+        for path in [*ROOT.glob("README*.md"), *SKILL.rglob("*.md")]:
+            base = SKILL if path.is_relative_to(SKILL) else ROOT
+            text = path.read_text(encoding="utf-8")
+            for link in re.findall(r"\]\(([^)]+)\)", text):
+                with self.subTest(document=path.name, link=link):
+                    url = urlsplit(link)
+                    if url.scheme in ("https", "http"):
+                        continue
+                    self.assertFalse(url.scheme or url.netloc or Path(url.path).is_absolute())
+                    target = (path.parent / unquote(url.path)).resolve() if url.path else path
+                    self.assertTrue(target.is_relative_to(base) and target.exists(), target)
+                    if url.fragment and target.suffix == ".md":
+                        headings = re.findall(r"^#+ +(.+)$", target.read_text(encoding="utf-8"), re.M)
+                        anchors = [h.lower().replace(" ", "-") for h in headings]
+                        self.assertIn(unquote(url.fragment), anchors)
+
+    def test_framework_assets(self):
+        assets = SKILL / "assets"
+        viewer = (assets / "diagram-check.html").read_text(encoding="utf-8")
+        for guide, filename, lang in (
+            ("README.md", "framework.svg", "en"),
+            ("README.zh-CN.md", "framework.zh-CN.svg", "zh-CN"),
+            ("skills/paper-figures/references/architecture.md", "stitching.svg", "en"),
+        ):
+            with self.subTest(filename=filename):
+                self.assertIn(filename, (ROOT / guide).read_text(encoding="utf-8"))
+                if filename.startswith("framework"):
+                    self.assertIn(f'"{filename}"', viewer)
+                root = ET.parse(assets / filename).getroot()
+                self.assertEqual(root.get("{http://www.w3.org/XML/1998/namespace}lang"), lang)
+                self.assertIsNotNone(root.find(".//{*}text"))
+                self.assertIsNotNone(root.find(".//{*}g[@id]"))
+                ids = [n.get("id") for n in root.iter() if "id" in n.attrib]
+                self.assertEqual(len(ids), len(set(ids)))
+                for ref in root.get("aria-labelledby", "").split():
+                    self.assertIn(ref, ids)
+                for node in root.iter():
+                    for value in node.attrib.values():
+                        for ref in re.findall(r"url\(#([^)]+)\)", value):
+                            self.assertIn(ref, ids)
+                    href = node.get("{http://www.w3.org/1999/xlink}href", node.get("href"))
+                    if href:
+                        self.assertTrue(href.startswith("#"))
+                        self.assertIn(href[1:], ids)
 
     def test_example_rebuild(self):
         source = ROOT / "examples"

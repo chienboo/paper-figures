@@ -1,48 +1,30 @@
 ---
 name: paper-figures
-description: "Design, draw, revise or review research figures for computer science, software engineering and ML papers. Use for architecture diagrams, method overviews, pipelines, agent workflows, quantitative plots, and finding visual references in papers. Supports English and Chinese (论文绘图、架构图、方法总览、实验结果图)."
+description: "FigCraft 绘制、重画和评审可编辑的论文框架图、模型架构图、流程图与方法总览，支持去 AI 味、局部精修和顶会原图选型。Draw, refine or critique paper architectures, pipelines and teasers. Plot supplied results on request."
 ---
 
 # FigCraft
 
-Identify the question the figure should answer. Start with the manuscript, implementation or data, even if there is no sketch. For revisions, preserve the choices the user likes. A cited example may signal a preference for scale, detail, hierarchy or typography. Choose the layout that fits the evidence.
+从作者的方法、实现或现有图出发。图中文字沿用论文术语和语言，讨论时用用户的语言。用户指定的格式、尺寸和保留项优先。
 
-Use the manuscript language for labels unless the user specifies one. Follow the user's language when discussing the work.
+## 先判断这次要改什么
 
-## Select a view
+- **新画或重构**。用读者最需要看懂的关系决定构图。先排关键对象、操作与依赖，再定样式。
+- **局部精修**。查看原图，优先在原有可编辑源上改指定部分。对照改前改后，确认其余内容、阶段顺序和连接含义保持不变。若发现方法与图有冲突，单独指出。
+- **只问意见**。看实际画面，指出具体位置、可能的误读和能解决它的改法。仅询问“还有哪里能改”时保留原文件。
+- **只找参考**。从[原图索引](references/index.md)选能说明不同画法的例子，展示原图或直达页，注明论文、图号和各自有用的一处。找最新工作要核对时限，限定获奖论文要核对奖项。
+- **指定画结果图**。按[结果图指南](references/results.md)从已有数据作图。画方法或框架无需实验、跑分或效果证明。
 
-The [figure index](references/index.md) gives a design note and paper link for each example. The linked Chinese guides expand on individual figures. Read only what the task needs.
+## 让关系决定画面
 
-- **[Architecture](references/architecture.md)** shows components and the objects they exchange. Name the object and direction on ambiguous edges. Walk a normal path and, when applicable, a failure path. Distinguish reads from writes and a retry from a persistent update.
-- **[Method](references/overview.md)** explains what changes. Track one concrete input through the decisive operation. Compare serial refinement (M13), simultaneous branches (M14), mutually exclusive alternatives (M15), feedback (M12) or multiple agents (M11). An opening figure may focus on the main capability.
-- **[Results](references/results.md)** show effect size, conditions, costs and uncertainty. Match observations by key for paired comparisons. Report the unit of analysis, denominator, failures and missing cases. Separate absolute from relative change. Define error bars and verify at least one main result and one exception against the source.
-- **[Agent systems](references/agent-systems.md)** offer examples across the three views. See E03 for a revision alongside its history, E02 for a search tree with multiple roles and E06–E07 for an overview paired with a detail. Use a loop only when the process actually repeats. Identify who can accept a change, when it takes effect and what ends the cycle.
+**[架构图](references/architecture.md)** 解释谁把什么交给谁。读代码时从当前入口和默认配置追踪一次请求，找出实际读写、可选调用和退出位置。**[方法总览](references/overview.md)** 解释关键操作改了什么。让同一对象在操作前后对得上。首页首图可只呈现核心能力。涉及[多角色协作](references/agent-systems.md)时，分清本轮执行、重试和跨轮更新。
 
-VGGT illustrates the difference between capability (M05), architecture (A01) and a comparison (R10). When combining views, align the intervention and its evidence by name, position or example ID.
+要求顶会风格时，从[原图索引](references/index.md)或相关论文打开能解决当前构图问题的原图，观察它如何表达这处关系，再用作者自己的内容构图。未能看到原图时说明依据。普通局部修改可直接沿用原稿。
 
-## Consult references
+按[构图与改图](references/diagram-review.md)安排主次、对象和连线。缩小后先能看清主流程或对照，再能进入关键操作。用位置和间距分层，用边界说明范围。去 AI 味时，把通用卡片里的动作换成画面中能看见的变化，例如[匹配点筛选前后](assets/stitching.svg)。回线落到实际重跑的第一步，必要时跨阶段。按图走一遍正常路径和适用的例外，确认没有画出捷径或凭空增加环节。
 
-When asked for inspiration, show relevant figures with the paper title, figure number and the specific feature worth borrowing. Inspect the figure itself. If an image is unavailable, distinguish any inference from the caption.
+## 交付成图
 
-Open the linked PDF page, or run [figures.py](scripts/figures.py) from the skill directory to compare crops. It uses the editions and coordinates in [catalog.json](references/catalog.json).
+沿用项目源格式。新图可选 SVG、draw.io 或原生幻灯片，保留真实文字、可改的连线、按含义分组的对象和公式源。按[出图校样](references/diagram-review.md#出图校样)打开实际导出件，在论文栏宽检查文字、公式、箭头和裁边。发现误读就改源并重看。
 
-```sh
-python3 scripts/figures.py --list
-python3 scripts/figures.py E03 M11
-```
-
-Rendering needs Python 3.10+ and PyMuPDF 1.24.3+. Selected public PDFs are cached locally. Use `--offline` for cached files or `--lang zh` for Chinese notes. Inspect the generated PNGs or HTML comparison. Respect the original licenses and attribute reused material.
-
-## Draw and verify
-
-1. Trace the claims to sources. Keep proposals, implemented paths, illustrative inputs and measured results distinguishable. Use the publication's column width or state a working width.
-2. Arrange the main reading path before adding secondary routes. If every step looks like the same text box, expose the object being transformed, such as a diff, matrix or pair of outputs.
-3. Use alignment to show correspondence and spacing to group related elements. Pair color with shape, line style or direct labels. Move implementation detail to a caption or inset when it impairs reading.
-4. Keep editable text, connectors and semantic groups in SVG, draw.io or native slide objects. Generate quantitative plots from the source table or a checked summary using a rerunnable script. Never invent observations. Follow project conventions and requested formats.
-5. Open the actual export. Check legibility at final size, arrow endpoints, clipping, glyphs, math, grayscale contrast and PDF fonts. Correct the source and render again when needed. Identify any check you could not perform.
-
-Deliver the source, rendered figure and a usable caption. For manuscripts, prefer a vector PDF plus a preview unless another format was requested. Mention data provenance and assumptions where relevant. If a reference shaped the design, specify the figure and what it contributed.
-
-## Maintain the collection
-
-For A, M and R, verify the main conference Best Paper award (Marr Prize at ICCV), title, edition, page and figure number. Keep runners-up, nominations and separate track awards outside those groups. E records recent systems papers and technical reports with version dates. When asked specifically for award papers, use only confirmed winners. For new examples, inspect both the main diagrams and the appendix and select individual figures for the visual technique they illustrate.
+投稿图默认给可编辑源、矢量 PDF、预览和可直接采用的图注。图注讲清图中关系和必要条件。参考出处、试排尺寸或未能验证的项目在图外简述。

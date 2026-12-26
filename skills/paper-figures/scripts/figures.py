@@ -105,26 +105,53 @@ h2,p{margin:.4em 0} a,b,small{color:#00675a}a{text-underline-offset:.2em}
 """
 
 
-def main():
+def matches(query, key, catalog):
+    figure = catalog["figures"][key]
+    paper = catalog["papers"][figure["paper"]]
+    fields = (
+        key, figure["name"], paper["title"], paper.get("conf", ""),
+        figure["heading"], figure["read"], figure["apply"],
+        figure["heading_en"], figure["note_en"],
+    )
+    return any(query in value.casefold() for value in fields)
+
+
+def main(argv=None):
     catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
     figures = catalog["figures"]
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("ids", nargs="*", type=str.upper, help="Figure IDs, e.g. E03 M11")
     parser.add_argument("--list", action="store_true", help="List figures and sources offline")
+    parser.add_argument(
+        "--search", metavar="QUERY",
+        help="List figures matching a substring in IDs, papers, conferences or bilingual notes offline",
+    )
     parser.add_argument("--all", action="store_true", help="Select all figures")
     parser.add_argument("--offline", action="store_true", help="Read only cached PDFs")
     parser.add_argument("--cache", type=Path, default=CACHE, help=f"Cache directory (default {CACHE})")
     parser.add_argument("--lang", choices=("en", "zh"), default="en", help="Language of the list and gallery")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     if args.ids and args.all:
         parser.error("Choose specific IDs or --all")
-    if not (args.ids or args.list or args.all):
-        parser.error("Specify figure IDs or use --list to browse")
+    if not (args.ids or args.list or args.all) and args.search is None:
+        parser.error("Specify figure IDs or use --list or --search to browse")
     keys = list(dict.fromkeys(args.ids or figures))
     for key in keys:
         if key not in figures:
             parser.error(f"Unknown figure {key}. Use --list to browse.")
-    if args.list:
+    if args.search is not None:
+        query = args.search.strip().casefold()
+        if not query:
+            parser.error("--search requires a nonempty query")
+        keys = [key for key in keys if matches(query, key, catalog)]
+        if not keys:
+            if args.lang == "zh":
+                message = f"未找到匹配“{args.search}”的图例。可用 --list 查看全部图例。"
+            else:
+                message = f"No figures match {args.search!r}. Use --list to browse."
+            print(message, file=sys.stderr)
+            return 1
+    if args.list or args.search is not None:
         for key in keys:
             f = figures[key]
             url = catalog["papers"][f["paper"]]["url"]
@@ -161,12 +188,14 @@ def main():
                     print(image, flush=True)
         except (OSError, HTTPException, RuntimeError, ValueError, IndexError) as exc:
             print(f"{', '.join(group)} · {exc} · {paper['url']}", file=sys.stderr)
+    complete = len(cards) == len(keys)
     if cards:
-        path = cache / ("index.html" if args.all else "selection.html")
+        filename = "index.html" if args.all else "selection.html"
+        path = cache / (filename if complete else "partial.html")
         html = gallery([cards[k] for k in keys if k in cards], args.lang)
         path.write_text(html, encoding="utf-8")
         print(path)
-    return int(len(cards) != len(keys))
+    return int(not complete)
 
 
 if __name__ == "__main__":

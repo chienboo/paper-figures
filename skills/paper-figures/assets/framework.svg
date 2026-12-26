@@ -1,0 +1,200 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1660" height="748" viewBox="0 0 1660 748" role="img" aria-labelledby="title desc" xml:lang="en">
+<title id="title">Clinical report generation with staged review</title>
+<desc id="desc">Case facts, targets and retrieved guidelines feed a single draft. In this illustrative case a single high blood pressure reading with no prior diagnosis prompts a change from hypertension to a request to recheck blood pressure. The diabetes plan is unchanged. Only the final review loops back to the precheck. An unresolved review after three revisions or a failed release check prevents publication.</desc>
+<style>text{font-family:"Times New Roman","Liberation Serif","DejaVu Serif",serif}</style>
+<defs>
+<marker id="flow" viewBox="0 0 14 12" markerUnits="userSpaceOnUse" refX="13.7" refY="6" markerWidth="13.25" markerHeight="11.357142857142858" orient="auto"><path d="M0 0L14 6L0 12Z" fill="#243445"/></marker>
+<marker id="link" viewBox="0 0 14 12" markerUnits="userSpaceOnUse" refX="13.7" refY="6" markerWidth="10.8" markerHeight="9.257142857142858" orient="auto"><path d="M0 0L14 6L0 12Z" fill="#576776"/></marker>
+<marker id="edit" viewBox="0 0 14 12" markerUnits="userSpaceOnUse" refX="13.7" refY="6" markerWidth="12.5" markerHeight="10.714285714285714" orient="auto"><path d="M0 0L14 6L0 12Z" fill="#ae3924"/></marker>
+<marker id="support" viewBox="0 0 14 12" markerUnits="userSpaceOnUse" refX="13.7" refY="6" markerWidth="10.8" markerHeight="9.257142857142858" orient="auto"><path d="M0 0L14 6L0 12Z" fill="#657e92"/></marker>
+</defs>
+<rect x="0" y="0" width="1660" height="748" fill="white" stroke="none" stroke-width="2" rx="0"/>
+<g id="preparation" transform="translate(0 0) ">
+<text x="25" y="46" font-size="35" font-weight="700" text-anchor="start" fill="#243445">(a) Case extraction</text>
+<text x="527" y="46" font-size="35" font-weight="700" text-anchor="start" fill="#243445">(b) Clinical targets</text>
+<text x="955" y="46" font-size="35" font-weight="700" text-anchor="start" fill="#243445">(c) Guideline retrieval</text>
+<path d="M490 18V119 M929 18V119" stroke="#cad4dc" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<g id="record" transform="translate(0 0) ">
+<text x="138" y="99" font-size="27" font-weight="700" text-anchor="middle" fill="#576776">Visit note</text>
+<text x="370" y="99" font-size="27" font-weight="700" text-anchor="middle" fill="#576776">Fields</text>
+<path d="M27 117H247" stroke="#576776" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="36" y="157" font-size="24" font-weight="400" text-anchor="start" fill="#152938">Type 2 diabetes</text>
+<rect x="31" y="171" width="215" height="36" fill="#fce6d4" stroke="none" stroke-width="2" rx="0"/>
+<text x="33" y="199" font-size="23" font-weight="700" text-anchor="start" fill="#ae3924">148/92 mmHg</text>
+<text x="36" y="242" font-size="26" font-weight="400" text-anchor="start" fill="#ae3924">One reading</text>
+<path d="M27 260H247" stroke="#93a2af" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M250 147H293" stroke="#657e92" stroke-width="2.05" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#support)"/>
+<text x="369" y="156" font-size="24" font-weight="400" text-anchor="middle" fill="#203f67">History</text>
+<path d="M250 190H293" stroke="#657e92" stroke-width="2.05" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#support)"/>
+<rect x="305" y="172" width="128" height="37" fill="#e6f0fc" stroke="none" stroke-width="2" rx="0"/>
+<text x="369" y="199" font-size="25" font-weight="700" text-anchor="middle" fill="#203f67">BP</text>
+<path d="M250 233H293" stroke="#657e92" stroke-width="2.05" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#support)"/>
+<text x="369" y="242" font-size="24" font-weight="400" text-anchor="middle" fill="#203f67">Count</text>
+<path d="M436 127h10V253h-10" stroke="#576776" stroke-width="1.95" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M446 162H536" stroke="#243445" stroke-width="2.85" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#flow)"/>
+</g>
+<g id="targets" transform="translate(0 0) ">
+<rect x="542" y="130" width="146" height="64" fill="#e6f0fc" stroke="#6686ac" stroke-width="1.85" rx="5"/>
+<text x="615.0" y="171.18" font-size="25" font-weight="700" text-anchor="middle" fill="#203f67">Set goals</text>
+<g id="paper-560" transform="translate(560 241) ">
+<path d="M16 -14h69v57h-69Z" stroke="#203f67" stroke-width="1.65" fill="#e6f0fc" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M8 -7h69v57h-69Z" stroke="#203f67" stroke-width="1.65" fill="#e6f0fc" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M0 0h69v57h-69Z" stroke="#203f67" stroke-width="1.65" fill="white" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M12 18H44.85" stroke="#203f67" stroke-width="3.3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M13 29H56.0" stroke="#a2a8b1" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M13 38H39.0" stroke="#a2a8b1" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M13 47H46.84" stroke="#a2a8b1" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<path d="M602 223V198" stroke="#657e92" stroke-width="2.05" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#support)"/>
+<text x="664" y="273" font-size="24" font-weight="400" text-anchor="start" fill="#576776">Guidance</text>
+<path d="M689 162H722 M722 90V225" stroke="#576776" stroke-width="2.05" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M722 90H757" stroke="#576776" stroke-width="2.05" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#link)"/>
+<text x="820" y="99" font-size="24" font-weight="400" text-anchor="middle" fill="#203f67">Glucose</text>
+<path d="M722 135H757" stroke="#576776" stroke-width="2.05" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#link)"/>
+<rect x="767" y="117" width="106" height="37" fill="#e6f0fc" stroke="none" stroke-width="2" rx="0"/>
+<text x="820" y="144" font-size="25" font-weight="700" text-anchor="middle" fill="#203f67">BP</text>
+<path d="M722 180H757" stroke="#576776" stroke-width="2.05" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#link)"/>
+<text x="820" y="189" font-size="24" font-weight="400" text-anchor="middle" fill="#203f67">Lipids</text>
+<path d="M722 225H757" stroke="#576776" stroke-width="2.05" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#link)"/>
+<text x="820" y="234" font-size="24" font-weight="400" text-anchor="middle" fill="#203f67">Weight</text>
+<path d="M873 71h10V244h-10" stroke="#576776" stroke-width="1.95" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M883 162H963" stroke="#243445" stroke-width="2.85" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#flow)"/>
+</g>
+<g id="retrieval" transform="translate(0 0) ">
+<text x="1086" y="99" font-size="27" font-weight="700" text-anchor="middle" fill="#576776">Query</text>
+<text x="1086" y="158" font-size="25" font-weight="400" text-anchor="middle" fill="#152938">Is one high BP</text>
+<text x="1086" y="195" font-size="25" font-weight="400" text-anchor="middle" fill="#152938">reading enough?</text>
+<path d="M1201 162H1247" stroke="#243445" stroke-width="2.85" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#flow)"/>
+<g id="graph" transform="translate(1340 159) ">
+<path d="M-66 -31L-39 -69" stroke="#b6afc5" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-39 -69L-24 -23" stroke="#b6afc5" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-39 -69L-4 -50" stroke="#b6afc5" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-66 -31L-24 -23" stroke="#725293" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-24 -23L-4 -50" stroke="#b6afc5" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-66 -31L-34 11" stroke="#b6afc5" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-24 -23L-34 11" stroke="#b6afc5" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-24 -23L-1 -1" stroke="#725293" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-4 -50L42 -58" stroke="#b6afc5" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-4 -50L24 -10" stroke="#b6afc5" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M42 -58L67 -28" stroke="#b6afc5" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M42 -58L24 -10" stroke="#b6afc5" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M67 -28L56 10" stroke="#b6afc5" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M24 -10L56 10" stroke="#725293" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M24 -10L-1 -1" stroke="#725293" stroke-width="3.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M56 10L65 60" stroke="#b6afc5" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M56 10L18 38" stroke="#b6afc5" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M24 -10L18 38" stroke="#b6afc5" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M18 38L-20 54" stroke="#b6afc5" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M18 38L65 60" stroke="#b6afc5" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-20 54L-34 11" stroke="#b6afc5" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-20 54L-64 36" stroke="#b6afc5" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M18 38L-1 -1" stroke="#b6afc5" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-34 11L-1 -1" stroke="#b6afc5" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-34 11L-64 36" stroke="#b6afc5" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-64 36L-66 -31" stroke="#b6afc5" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M-1 -1L-20 54" stroke="#b6afc5" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="-66" cy="-31" r="9" fill="#725293" stroke="#725293" stroke-width="1.6"/>
+<circle cx="-39" cy="-69" r="6.3" fill="#f1eafa" stroke="#725293" stroke-width="1.6"/>
+<circle cx="-24" cy="-23" r="9" fill="#725293" stroke="#725293" stroke-width="1.6"/>
+<circle cx="-4" cy="-50" r="6.3" fill="#f1eafa" stroke="#725293" stroke-width="1.6"/>
+<circle cx="42" cy="-58" r="6.3" fill="#f1eafa" stroke="#725293" stroke-width="1.6"/>
+<circle cx="67" cy="-28" r="6.3" fill="#f1eafa" stroke="#725293" stroke-width="1.6"/>
+<circle cx="24" cy="-10" r="9" fill="#725293" stroke="#725293" stroke-width="1.6"/>
+<circle cx="56" cy="10" r="9" fill="#725293" stroke="#725293" stroke-width="1.6"/>
+<circle cx="18" cy="38" r="6.3" fill="#f1eafa" stroke="#725293" stroke-width="1.6"/>
+<circle cx="-20" cy="54" r="6.3" fill="#f1eafa" stroke="#725293" stroke-width="1.6"/>
+<circle cx="-34" cy="11" r="6.3" fill="#f1eafa" stroke="#725293" stroke-width="1.6"/>
+<circle cx="-64" cy="36" r="6.3" fill="#f1eafa" stroke="#725293" stroke-width="1.6"/>
+<circle cx="65" cy="60" r="6.3" fill="#f1eafa" stroke="#725293" stroke-width="1.6"/>
+<circle cx="-1" cy="-1" r="9" fill="#725293" stroke="#725293" stroke-width="1.6"/>
+</g>
+<text x="1340" y="271" font-size="27" font-weight="700" text-anchor="middle" fill="#243445">LightRAG</text>
+<path d="M1420 162H1475" stroke="#243445" stroke-width="2.85" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#flow)"/>
+<g id="paper-1497" transform="translate(1497 111) ">
+<path d="M16 -14h108v109h-108Z" stroke="#725293" stroke-width="1.65" fill="#e8dcfa" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M8 -7h108v109h-108Z" stroke="#725293" stroke-width="1.65" fill="#e8dcfa" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M0 0h108v109h-108Z" stroke="#725293" stroke-width="1.65" fill="white" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M12 18H70.2" stroke="#725293" stroke-width="3.3" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M13 35.0H95.0" stroke="#a2a8b1" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="9" y="44.25" width="90" height="10" fill="#e8dcfa" stroke="none" stroke-width="2" rx="0"/>
+<path d="M13 49.25H78.0" stroke="#725293" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<rect x="9" y="58.5" width="90" height="10" fill="#e8dcfa" stroke="none" stroke-width="2" rx="0"/>
+<path d="M13 63.5H61.0" stroke="#725293" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M13 77.75H82.88" stroke="#a2a8b1" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<path d="M13 92.0H65.88" stroke="#a2a8b1" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<text x="1557" y="271" font-size="27" font-weight="700" text-anchor="middle" fill="#725293">Passages</text>
+</g>
+</g>
+<g id="context" transform="translate(0 0) ">
+<path d="M490 162V328M929 162V328" stroke="#657e92" stroke-width="2.05" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<circle cx="490" cy="162" r="4.25" fill="#243445" stroke="none" stroke-width="2"/>
+<circle cx="490" cy="328" r="4.15" fill="#657e92" stroke="none" stroke-width="2"/>
+<circle cx="929" cy="162" r="4.25" fill="#243445" stroke="none" stroke-width="2"/>
+<circle cx="929" cy="328" r="4.15" fill="#657e92" stroke="none" stroke-width="2"/>
+<path d="M1557 288V315Q1557 328 1544 328H394Q380 328 380 342V431Q380 445 366 445H245" stroke="#657e92" stroke-width="2.05" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#support)"/>
+</g>
+<g id="plan" transform="translate(0 0) ">
+<text x="25" y="393" font-size="32" font-weight="700" text-anchor="start" fill="#243445">(d) Draft &amp; review</text>
+<text x="1175" y="393" font-size="35" font-weight="700" text-anchor="start" fill="#243445">(e) Release check</text>
+<path d="M1145 362V447 M1145 563V722" stroke="#cad4dc" stroke-width="1.65" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<g id="draft-plan" transform="translate(24 0) ">
+<text x="126" y="455" font-size="27" font-weight="700" text-anchor="middle" fill="#243445">Draft plan</text>
+<path d="M1 485H251" stroke="#576776" stroke-width="1.85" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="9" y="526" font-size="25" font-weight="400" text-anchor="start" fill="#152938">Type 2 diabetes</text>
+<rect x="0" y="541" width="252" height="42" fill="#fce1d7" stroke="none" stroke-width="2" rx="0"/>
+<text x="9" y="572" font-size="27" font-weight="700" text-anchor="start" fill="#ae3924">Hypertension</text>
+<path d="M5 562H224" stroke="#ae3924" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="9" y="619" font-size="26" font-weight="400" text-anchor="start" fill="#152938">Glucose plan</text>
+<path d="M1 637H251" stroke="#93a2af" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+<g id="review-sequence" transform="translate(0 0) ">
+<path d="M285 510H341" stroke="#243445" stroke-width="2.85" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#flow)"/>
+<rect x="348" y="478" width="161" height="64" fill="#e6f0fc" stroke="#6686ac" stroke-width="1.85" rx="5"/>
+<text x="428.5" y="519.86" font-size="24" font-weight="700" text-anchor="middle" fill="#203f67">Diagnosis</text>
+<path d="M509 510H568" stroke="#243445" stroke-width="2.85" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#flow)"/>
+<rect x="574" y="478" width="161" height="64" fill="#e6f0fc" stroke="#6686ac" stroke-width="1.85" rx="5"/>
+<text x="654.5" y="519.86" font-size="24" font-weight="700" text-anchor="middle" fill="#203f67">Treatment</text>
+<path d="M735 510H809" stroke="#243445" stroke-width="2.85" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#flow)"/>
+<text x="428" y="594" font-size="25" font-weight="700" text-anchor="middle" fill="#1c6b50">Recheck BP</text>
+<text x="428" y="639" font-size="25" font-weight="400" text-anchor="middle" fill="#576776">1 edit</text>
+<text x="654" y="594" font-size="25" font-weight="400" text-anchor="middle" fill="#243445">Plan retained</text>
+<text x="654" y="639" font-size="25" font-weight="400" text-anchor="middle" fill="#576776">No edits</text>
+</g>
+<g id="whole" transform="translate(0 0) ">
+<path d="M796 455V445Q796 440 801 440H848 M1043 440H1091Q1096 440 1096 445V455" stroke="#93a2af" stroke-width="1.85" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="946" y="450" font-size="26" font-weight="700" text-anchor="middle" fill="#243445">Joint checks</text>
+<rect x="815" y="478" width="95" height="64" fill="#f1f4f6" stroke="#8696a2" stroke-width="1.85" rx="5"/>
+<text x="862.5" y="518.84" font-size="24" font-weight="700" text-anchor="middle" fill="#243445">Rules</text>
+<path d="M910 510H939" stroke="#243445" stroke-width="2.85" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#flow)"/>
+<rect x="945" y="478" width="136" height="64" fill="#e6f0fc" stroke="#6686ac" stroke-width="1.85" rx="5"/>
+<text x="1013.0" y="518.84" font-size="24" font-weight="700" text-anchor="middle" fill="#203f67">Full plan</text>
+<path d="M1013 543V581Q1013 594 1000 594H875Q862 594 862 581V548" stroke="#ae3924" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#edit)"/>
+<text x="938" y="580" font-size="24" font-weight="700" text-anchor="middle" fill="#ae3924">Revise</text>
+<text x="945" y="639" font-size="25" font-weight="400" text-anchor="middle" fill="#576776">2 edits left</text>
+<path d="M1081 510H1184" stroke="#243445" stroke-width="2.85" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#flow)"/>
+<text x="1140" y="490" font-size="23" font-weight="400" text-anchor="middle" fill="#576776">Pass</text>
+</g>
+<path d="M348 677V692Q348 696 352 696H435 M999 696H1077Q1081 696 1081 692V677" stroke="#93a2af" stroke-width="1.85" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="717" y="706" font-size="26" font-weight="700" text-anchor="middle" fill="#243445">Three edits shared across reviews</text>
+</g>
+<g id="release" transform="translate(0 0) ">
+<path d="M1259 441L1326 510L1259 579L1192 510Z" stroke="#576776" stroke-width="2.1" fill="#f4f6f8" stroke-linecap="round" stroke-linejoin="round" />
+<text x="1259" y="502" font-size="20" font-weight="700" text-anchor="middle" fill="#243445">Format</text>
+<text x="1259" y="536" font-size="21" font-weight="700" text-anchor="middle" fill="#243445">Scope</text>
+<path d="M1326 510H1377" stroke="#243445" stroke-width="2.85" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#flow)"/>
+<text x="1352" y="490" font-size="22" font-weight="400" text-anchor="middle" fill="#576776">Pass</text>
+<path d="M1259 579V650" stroke="#ae3924" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#edit)"/>
+<text x="1259" y="692" font-size="26" font-weight="700" text-anchor="middle" fill="#ae3924">Withhold</text>
+<text x="1278" y="623" font-size="24" font-weight="400" text-anchor="start" fill="#ae3924">Fail</text>
+<g id="release-report" transform="translate(1384 0) ">
+<text x="126" y="455" font-size="27" font-weight="700" text-anchor="middle" fill="#243445">Final report</text>
+<path d="M1 485H251" stroke="#576776" stroke-width="1.85" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+<text x="9" y="526" font-size="25" font-weight="400" text-anchor="start" fill="#152938">Type 2 diabetes</text>
+<rect x="0" y="541" width="252" height="42" fill="#def2e8" stroke="none" stroke-width="2" rx="0"/>
+<text x="9" y="572" font-size="26" font-weight="700" text-anchor="start" fill="#1c6b50">Recheck BP</text>
+<text x="9" y="619" font-size="26" font-weight="400" text-anchor="start" fill="#152938">Glucose plan</text>
+<path d="M1 637H251" stroke="#93a2af" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round" />
+</g>
+</g>
+</svg>

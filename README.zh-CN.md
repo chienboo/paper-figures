@@ -1,67 +1,67 @@
 # FigCraft
 
-给 Codex 一段代码、一张数据表或一份草稿，绘制可编辑的论文插图。
+把论文方法、代码或草图画成可编辑的框架图。已有图可以单独评审，或保留构图，只改让读者看错的地方。
 
-[English](README.md) · [安装](#安装) · [图例](#图例)
+[English](README.md) · [安装](#安装) · [构图与改图](skills/paper-figures/references/diagram-review.md) · [顶会原图](#顶会原图)
 
-[![两阶段检索、查询 Q07 的文档顺序与不同截断位置下的召回率](examples/retrieval.png)](examples/retrieval.svg)
+[![三路材料汇入初稿。诊断、治疗与综合审阅依次执行，只有综合审阅在修订后回到预检。](skills/paper-figures/assets/framework.zh-CN.svg)](skills/paper-figures/assets/framework.zh-CN.svg)
 
-**图 1　给同一批文档重新排序，改变了什么？** 对查询 Q07，相关文档从第三名升至第一名。20 个合成查询中，首位命中的查询由 5 个增加到 9 个。因为候选集合保持不变，前五名的召回率也保持不变。
+**一份报告，五个阶段。** 这张原创示例用一个虚构病例展示诊疗报告工作流。上排三组材料共同进入下排的初稿。看初稿和报告的第二行，病历只有一次血压升高记录，没有高血压确诊史，诊断审阅把“高血压已确诊”改成“血压升高，待复测”。降糖方案保留。
 
-[可编辑 SVG](examples/retrieval.svg) · [绘图脚本](examples/retrieval.py) · [合成数据](examples/ranks.csv)
+[可编辑 SVG](skills/paper-figures/assets/framework.zh-CN.svg) · [英文图](skills/paper-figures/assets/framework.svg) · [连线为什么从整组引出](skills/paper-figures/references/diagram-review.md#一份报告的五个阶段)
+
+[另一张原创示例用影像拼接展示共享编码器与跨阶段回退。](skills/paper-figures/references/architecture.md#共享参数与跨阶段回退)
 
 ## 安装
 
-在有仓库读取权限的 Codex 会话里粘贴以下内容。也可以使用[英文说明中的 GitHub CLI 命令](README.md#install)。
+有本地副本时，把含 `SKILL.md` 的 `paper-figures` 文件夹放到 `${CODEX_HOME:-$HOME/.codex}/skills/`。源码仓库里的技能位于 [skills/paper-figures](skills/paper-figures/)。也可以在有仓库读取权限的 Codex 会话里安装 GitHub 上的版本。
 
 ```text
-请用 $skill-installer 安装以下技能
-仓库 chienboo/paper-figures
-路径 skills/paper-figures
+请用 $skill-installer 从 chienboo/paper-figures 安装 skills/paper-figures
 ```
 
-安装后，在项目中新开一个会话。
+安装后，在项目里新开一个会话。例如，打开方法章节、现有图或图源后，按需要选一句。
 
-```text
-$paper-figures 读一下方法章节。
-用一个失败案例串起诊断、修订和复核。
-给我可编辑的 SVG、预览和图注。
-```
-
-```text
-$paper-figures 按样本编号对齐两版结果。
-分别画出修复和新增回归，保留绘图脚本。
-```
-
-## 图例
-
-前三组来自 21 篇顶会获奖论文，智能体专题另选了 9 篇预印本与技术报告。各组都附原文链接、图号、页码和构图点评。
-
-| 图例集 | 从一张图开始 |
+| 想做什么 | 可以直接这样说 |
 | --- | --- |
-| [架构图 · 10 张](skills/paper-figures/references/architecture.md) | A01 · 多路输入如何在共享主干中汇合？ |
-| [方法总览 · 15 张](skills/paper-figures/references/overview.md) | M11 · 智能体按什么顺序调用工具？ |
-| [实验结果 · 10 张](skills/paper-figures/references/results.md) | R02 · 如何从配对差值读出总体趋势？ |
-| [智能体系统 · 12 张](skills/paper-figures/references/agent-systems.md) | E03 · Skill∞ 如何把六步循环和多轮历史放在一起？ |
+| 从代码画图 | `$paper-figures 从默认入口画出这套工作流。把几路输入汇到起草处，画清修订后从哪里重来。给我可编辑 SVG 和双栏 PDF。` |
+| 只评图 | `$paper-figures 这张图看不出几个阶段。哪里最容易读错？先给建议。` |
+| 局部精修 | `$paper-figures 保留这版布局和文字，帮我改一下汇入线、回线和重复的边框。` |
+| 找原图 | `$paper-figures 找两张顶会原图，对比多路协作和互斥方案的画法。` |
 
-<details>
-<summary>把几张原图放在一起看</summary>
+画框架图可以直接用方法或实现。需要[结果图](skills/paper-figures/references/results.md)时，指定数据文件和想比较的量。
 
-在技能目录下使用 Python 3.10 或更新版本。只列清单无需安装第三方包。
+## 顶会原图
+
+[图例索引](skills/paper-figures/references/index.md)收录 47 张图的原文页、图号与构图点评。前三组来自 21 篇顶会获奖论文，智能体专题另选 9 篇预印本与技术报告。
+
+| 图例 | 值得对照的画法 |
+| --- | --- |
+| [架构图](skills/paper-figures/references/architecture.md) | A03 把固定输入与反复更新的状态分开，A04 把总图中的一个模块放大。 |
+| [方法总览](skills/paper-figures/references/overview.md) | M14 的分支汇成同一个输出，M15 的备选方案在各自的输出处结束。 |
+| [结果图](skills/paper-figures/references/results.md) | R08 按行固定输入，R09 按列固定提示条件。 |
+| [智能体系统](skills/paper-figures/references/agent-systems.md) | E03 把一轮改动、历史与实例并排呈现，E06 和 E07 分开讲总图与局部。 |
+
+## 本地看图与校样
+
+在本机用浏览器打开[看图工具](skills/paper-figures/assets/diagram-check.html)，可切换中英文示例，或打开自己的 SVG、PNG、JPEG、WebP 查看灰度和缩略效果。文件在本地读取。
+
+以下命令在技能目录执行。检索只需 Python 3.10 或更新版本，可以直接搜构图问题、图号、论文或会议。
 
 ```sh
 cd "${CODEX_HOME:-$HOME/.codex}/skills/paper-figures"
-python3 scripts/figures.py --list --lang zh
-python3 -m pip install "PyMuPDF>=1.24.3"
-python3 scripts/figures.py E01 E02 E03 --lang zh
+python3 scripts/figures.py --search 回退 --lang zh
 ```
 
-最后一条命令会获取 EvoServe、MUSEA 和 Skill∞ 的指定论文版本，在本机生成三张 PNG 和一页对照图册。终端会输出文件路径。
+并排查看论文原图和校样自己的 PDF 都用 PyMuPDF。已有环境时可直接使用其中的 Python。
 
-- 默认写入 `~/.cache/paper-figures/`，可用 `--cache 目录` 更改。选图生成 `selection.html`，完整图册生成 `index.html`。
-- `--all` 生成全部 47 张图，首次需要约 260 MB 下载量。已有缓存时可用 `--offline` 离线生成。
-- [来源清单](skills/paper-figures/references/catalog.json)记录原文链接、页码、裁剪区域和文件校验值。来源文件变化导致校验失败时，可按指南中的图号查阅原文。
+```sh
+python3 -m pip install "PyMuPDF>=1.24.3"
+python3 scripts/figures.py M14 M15 --lang zh
+python3 scripts/proof.py figure.pdf --width-mm 175 --out proof
+```
 
-论文和原图按需下载到本机，版权归相应作者及权利人。引用或改编时请注明来源并核对授权。
+- 取图命令会校验[论文版本](skills/paper-figures/references/catalog.json)，打印原图和 `selection.html` 的位置。默认缓存在 `~/.cache/paper-figures/`，可用 `--cache 目录` 指定位置。已有 PDF 时加 `--offline`。用 `--all` 生成完整的 `index.html`，首次下载约 260 MB。部分取图失败时，成功的条目另存为 `partial.html`。
+- 校样命令把单图 PDF 的整页宽度设为 175 mm 试排，请按实际版心替换。输出 300 dpi 彩色图、灰度图和缩略图，并报告可提取文字的字号范围和字体嵌入情况。原 PDF 保持不变。
 
-</details>
+论文和原图按需获取，版权归相应作者及权利人。引用或改编时请注明来源并核对授权。
