@@ -1,0 +1,43 @@
+name: Update Stars badge
+
+on:
+  watch:
+    types: [started]
+  schedule:
+    # GitHub sends no watch event when someone removes a star.
+    - cron: '23 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: figcraft-stars
+
+jobs:
+  refresh:
+    if: github.repository == 'chienboo/paper-figures' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Sync star count
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          repo="repos/$GITHUB_REPOSITORY"
+          badge="$repo/contents/docs/badges/stars.svg"
+          gh api "$badge?ref=main" > file.json
+          count=$(gh api "$repo" --jq '.stargazers_count')
+          [[ "$count" =~ ^[0-9]+$ ]]
+          jq -er .content file.json | base64 --decode > current.svg
+          grep -Eq 'id="count">[0-9]+</text>' current.svg
+          sed -E "s/(id=\"count\">)[0-9]+</\1$count</" current.svg > next.svg
+          if cmp -s current.svg next.svg; then
+            echo "Already up to date ($count stars)."
+            exit 0
+          fi
+          gh api --method PUT "$badge" --silent \
+            -f branch=main -f sha="$(jq -er .sha file.json)" \
+            -f message="Update Stars badge to $count" \
+            -f content="$(base64 -w0 next.svg)"

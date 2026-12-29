@@ -3,17 +3,23 @@
 <p align="center">Draw clear research figures in Codex.</p>
 
 <p align="center">
-  <a href="#install">Install</a> ·
-  <a href="#examples">Examples</a> ·
-  <a href="skills/paper-figures/references/index.md">47 figures</a> ·
-  <a href="#print-preview">PDF</a> ·
-  <a href="README.zh-CN.md">中文</a>
+  <a href="https://github.com/chienboo/paper-figures/stargazers"><img src="docs/badges/stars.svg" alt="GitHub stars" height="26"></a>
+  <a href="skills/paper-figures/references/index.md"><img src="docs/badges/figures.svg" alt="Browse 47 figures" height="26"></a>
+  <a href="#figure-references"><img src="docs/badges/papers.svg" alt="References from 30 papers" height="26"></a>
 </p>
 
 <p align="center">
   <a href="skills/paper-figures/assets/system-architecture.svg"><img src="skills/paper-figures/assets/system-architecture.svg" alt="System architecture with a scheduler, workers and shared storage." width="30%"></a>&ensp;
   <a href="skills/paper-figures/assets/figure-workflow.svg"><img src="skills/paper-figures/assets/figure-workflow.svg" alt="A collaborative cycle of planning, editing, checking and archiving a draft." width="30%"></a>&ensp;
   <a href="skills/paper-figures/assets/distributions.svg"><img src="skills/paper-figures/assets/distributions.svg" alt="Three synthetic samples with their marginal distributions." width="30%"></a>
+</p>
+
+<p align="center">
+  <a href="#install">Install</a>&ensp;
+  <a href="#examples">Examples</a>&ensp;
+  <a href="https://github.com/chienboo/paper-figures/archive/refs/heads/main.zip" title="Download ZIP">↓ ZIP</a>&ensp;
+  <a href="#print-preview">PDF</a>&ensp;
+  <a href="README.zh-CN.md">中文</a>
 </p>
 
 ## Install

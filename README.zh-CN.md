@@ -3,17 +3,23 @@
 <p align="center">用 Codex 画论文图，让图形讲清方法。</p>
 
 <p align="center">
-  <a href="#安装">安装</a> ·
-  <a href="#更多示例">示例</a> ·
-  <a href="skills/paper-figures/references/index.md">47 张原图</a> ·
-  <a href="#出图校样">校样</a> ·
-  <a href="README.md">English</a>
+  <a href="https://github.com/chienboo/paper-figures/stargazers"><img src="docs/badges/stars.svg" alt="查看 GitHub 收藏者" height="26"></a>
+  <a href="skills/paper-figures/references/index.md"><img src="docs/badges/figures.svg" alt="浏览 47 张论文原图" height="26"></a>
+  <a href="#论文原图"><img src="docs/badges/papers.svg" alt="查看 30 篇论文的来源" height="26"></a>
 </p>
 
 <p align="center">
   <a href="skills/paper-figures/assets/system-architecture.svg"><img src="skills/paper-figures/assets/system-architecture.svg" alt="系统架构。调度服务与工作节点共享数据层。" width="30%"></a>&ensp;
   <a href="skills/paper-figures/assets/figure-workflow.svg"><img src="skills/paper-figures/assets/figure-workflow.svg" alt="协作流程。围绕同一份草稿规划、编辑、检查和归档。" width="30%"></a>&ensp;
   <a href="skills/paper-figures/assets/distributions.svg"><img src="skills/paper-figures/assets/distributions.svg" alt="合成数据示例。散点图与上方、右侧的边缘分布。" width="30%"></a>
+</p>
+
+<p align="center">
+  <a href="#安装">安装</a>&ensp;
+  <a href="#更多示例">示例</a>&ensp;
+  <a href="https://github.com/chienboo/paper-figures/archive/refs/heads/main.zip" title="下载 ZIP">↓ ZIP</a>&ensp;
+  <a href="#出图校样">校样</a>&ensp;
+  <a href="README.md">English</a>
 </p>
 
 ## 安装

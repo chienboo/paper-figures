@@ -71,11 +71,33 @@ class PresentationTests(unittest.TestCase):
         for path in (ROOT / "README.md", ROOT / "README.zh-CN.md"):
             with self.subTest(page=path.name):
                 intro = path.read_text(encoding="utf-8").split("\n## ", 1)[0]
-                links = re.findall(r'<a href="([^"]+)"><img src="([^"]+)"', intro)
+                links = re.findall(r'<a href="([^"]+)"><img src="(skills/[^"]+)"', intro)
                 images = ["skills/paper-figures/assets/" + name for name in (
                     "system-architecture.svg", "figure-workflow.svg", "distributions.svg"
                 )]
                 self.assertEqual(links, [(src, src) for src in images])
+
+    def test_badges(self):
+        catalog = json.loads(figures.CATALOG.read_text(encoding="utf-8"))
+        for name in ("stars", "figures", "papers"):
+            badge = ET.parse(ROOT / "docs" / "badges" / (name + ".svg"))
+            count = badge.find(".//{*}text[@id='count']").text
+            if name == "stars":
+                self.assertRegex(count, r"^[0-9]+$")
+            else:
+                self.assertEqual(int(count), len(catalog[name]))
+
+        repo = "https://github.com/chienboo/paper-figures"
+        for name, section in (("README.md", "#figure-references"), ("README.zh-CN.md", "#论文原图")):
+            with self.subTest(page=name):
+                intro = (ROOT / name).read_text(encoding="utf-8").split("\n## ", 1)[0]
+                links = re.findall(r'<a href="([^"]+)"><img src="docs/badges/(\w+)\.svg"', intro)
+                self.assertEqual(links, [
+                    (repo + "/stargazers", "stars"),
+                    ("skills/paper-figures/references/index.md", "figures"),
+                    (section, "papers"),
+                ])
+                self.assertIn(repo + "/archive/refs/heads/main.zip", intro)
 
     def test_diagram_assets(self):
         assets = SKILL / "assets"

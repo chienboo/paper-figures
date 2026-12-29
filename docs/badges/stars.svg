@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="88" height="26" viewBox="0 0 88 26" role="img" aria-labelledby="title">
+  <title id="title">GitHub stars</title>
+  <rect width="88" height="26" rx="6" fill="#FFCD71"/>
+  <path fill="#203647" d="M6 0H58V26H6Q0 26 0 20V6Q0 0 6 0Z"/>
+  <path fill="#FFCD71" stroke="#FFCD71" stroke-linejoin="round" d="m14 6.3 2.1 4.2 4.6.7-3.3 3.2.8 4.7-4.2-2.2-4.2 2.2.8-4.7-3.3-3.2 4.6-.7Z"/>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle">
+    <text x="39.5" y="17.2" fill="#fff" textLength="30" lengthAdjust="spacingAndGlyphs">Stars</text>
+    <text x="73" y="17.2" fill="#1A3040" id="count">0</text>
+  </g>
+</svg>
