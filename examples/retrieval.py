@@ -84,7 +84,7 @@ for doc in [n for n in range(1, 6) if n != focus] + [focus]:
         add(f'<circle cx="{x}" cy="{y}" r="7" fill="{line}"/>')
         text(x + offset, y + 8, f"D{doc}", 23, red if doc == focus else ink,
              attrs='font-weight="bold"' if doc == focus else "")
-text(723, 428, f"D{focus} is the relevant document", 23, red)
+text(723, 428, f"Relevant document · D{focus}", 23, red)
 add('</g>')
 
 add('<g id="recall">')

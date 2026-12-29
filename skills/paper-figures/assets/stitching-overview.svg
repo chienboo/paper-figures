@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1140 360" width="1140" height="360" xml:lang="en" role="img" aria-labelledby="title desc" fill="#153746" font-family="Arial, DejaVu Sans, sans-serif" font-size="25" font-weight="bold">
+  <title id="title">Stitching two aerial views of a river crossing</title>
+  <desc id="desc">Three pairs of landmarks line up in the overlap between views A and B. The panorama shows the two views at a common scale, with one continuous road across the river.</desc>
+  <defs>
+    <clipPath id="view-a"><rect width="146" height="90"/></clipPath>
+    <clipPath id="view-b"><rect x="94" width="146" height="90"/></clipPath>
+    <clipPath id="full"><rect width="240" height="90"/></clipPath>
+    <circle id="mark" r="6.5" fill="#104E67" stroke="white" stroke-width="2.6"/>
+    <g id="landmarks">
+      <use xlink:href="#mark" x="15" y="64.5"/>
+      <use xlink:href="#mark" x="41.25" y="40.5"/>
+      <use xlink:href="#mark" x="66" y="64.5"/>
+    </g>
+    <g id="grove">
+      <path d="M1 0h7v7H1z" fill="#245848" opacity=".3"/>
+      <circle cx="4" cy="3" r="3.7" fill="#296657"/>
+      <circle cx="7.6" cy="5.5" r="3.1" fill="#417f5d"/>
+      <circle cx="4" cy="2" r="2.6" fill="#548c67"/>
+      <circle cx=".8" cy="5" r="2.4" fill="#3e795d"/>
+      <circle cx="7.2" cy="4.6" r="1.8" fill="#659964"/>
+    </g>
+    <g id="farmhouse">
+      <path d="M0 0h8v5H0z" fill="#924628" stroke="#ffefce" stroke-width=".85"/>
+      <path d="M0 0h8L6.8 2.4H1.2Z" fill="#fc9a58"/>
+      <path d="M0 0v5L1.2 2.4Z M8 0v5L6.8 2.4Z" fill="#de6139"/>
+    </g>
+    <g id="landscape">
+      <rect width="240" height="90" fill="#f5e9bf"/>
+      <g id="fields">
+        <path fill="#ecc576" d="M0 0h37v21H0zM86 0h35v21H86zM60 46h27v23H60zM0 70h25v20H0zM174 46h28v23h-28zM204 33h36v12h-36zM134 70h22v20h-22z"/>
+        <path fill="#91b879" d="M38 0h21v21H38zM60 0h25v21H60zM122 0h30v21h-30zM0 22h28v23H0zM29 22h19v23H29zM49 22h36v23H49zM157 22h23v23h-23zM88 46h24v23H88zM203 46h37v23h-37zM157 70h33v20h-33z"/>
+        <path fill="#b6cb80" d="M153 0h38v21h-38zM86 22h31v23H86zM181 22h22v23h-22zM0 46h27v23H0zM28 46h31v23H28zM113 46h28v23h-28zM26 70h107v20H26zM191 70h23v20h-23zM215 70h25v20h-25z"/>
+        <path fill="#6ba27b" d="M118 22h38v23h-38zM142 46h31v23h-31zM215 70h25v20h-25zM49 22h36v23H49z"/>
+        <g stroke="#fff6cd" stroke-width=".8" opacity=".57" fill="none">
+          <path d="M3 0v20M6 0v20M9 0v20M12 0v20M15 0v20M18 0v20M21 0v20M24 0v20M27 0v20M30 0v20M33 0v20M36 0v20"/>
+          <path d="M40 0v20M44 0v20M48 0v20M52 0v20M56 0v20M89 0v20M93 0v20M97 0v20M101 0v20M105 0v20M109 0v20M113 0v20M117 0v20"/>
+          <path d="M0 25h28M0 28h28M0 31h28M0 34h28M0 37h28M0 40h28M0 43h28M89 25h27M89 28h27M89 31h27M89 34h27"/>
+          <path d="M30 47v20M34 47v20M38 47v20M42 47v20M46 47v20M50 47v20M54 47v20M91 47v20M95 47v20M99 47v20M103 47v20M107 47v20M111 47v20"/>
+          <path d="M126 0v20M130 0v20M134 0v20M138 0v20M142 0v20M146 0v20M150 0v20M160 23v21M164 23v21M168 23v21M172 23v21M176 23v21"/>
+          <path d="M138 71v19M142 71v19M146 71v19M150 71v19M154 71v19M174 71v19M178 71v19M182 71v19M186 71v19M218 71v19M222 71v19M226 71v19M230 71v19M234 71v19M238 71v19"/>
+        </g>
+      </g>
+      <g id="woodland">
+        <path d="M-1 62L19 64L40 52L55 45L84 50L117 75L134 82L137 93H-1ZM163 -2H242V34L196 29L187 22L154 21Z" fill="#377358"/>
+        <path d="M0 84Q24 76 46 59T87 66L127 90H0ZM197 0Q204 16 240 25V0Z" fill="#2d6656"/>
+        <use xlink:href="#grove" x="1" y="65"/><use xlink:href="#grove" x="11" y="72"/><use xlink:href="#grove" x="29" y="54"/>
+        <use xlink:href="#grove" x="23" y="61"/><use xlink:href="#grove" x="36" y="64"/><use xlink:href="#grove" x="44" y="48"/>
+        <use xlink:href="#grove" x="53" y="45"/><use xlink:href="#grove" x="61" y="48"/><use xlink:href="#grove" x="54" y="54"/>
+        <use xlink:href="#grove" x="73" y="51"/><use xlink:href="#grove" x="68" y="56"/><use xlink:href="#grove" x="64" y="62"/>
+        <use xlink:href="#grove" x="45" y="74"/><use xlink:href="#grove" x="92" y="68"/><use xlink:href="#grove" x="100" y="72"/>
+        <use xlink:href="#grove" x="21" y="80"/><use xlink:href="#grove" x="77" y="77"/><use xlink:href="#grove" x="84" y="81"/>
+        <use xlink:href="#grove" x="211" y="9"/><use xlink:href="#grove" x="216" y="3"/><use xlink:href="#grove" x="160" y="7"/>
+        <use xlink:href="#grove" x="172" y="1"/><use xlink:href="#grove" x="177" y="13"/><use xlink:href="#grove" x="191" y="6"/>
+        <use xlink:href="#grove" x="192" y="21"/><use xlink:href="#grove" x="199" y="16"/><use xlink:href="#grove" x="227" y="21"/>
+      </g>
+      <g id="river" fill="none">
+        <path id="channel" d="M64 -7C89 20 125 7 123 33C120 60 175 44 172 64S203 74 206 95"/>
+        <use xlink:href="#channel" stroke="#58865c" stroke-width="19"/>
+        <use xlink:href="#channel" stroke="#d6e3a9" stroke-width="14"/>
+        <use xlink:href="#channel" stroke="#3199a6" stroke-width="12"/>
+        <use xlink:href="#channel" stroke="#197f99" stroke-width="8"/>
+        <path d="M77 3Q84 7 95 9M104 15Q111 16 114 19M126 29L126 33M136 48Q142 51 152 51M169 58Q173 61 171 65M177 72L182 74" stroke="#8bdfd6" stroke-width=".8" stroke-linecap="round"/>
+      </g>
+      <g id="roads" fill="none" stroke-linejoin="round">
+        <path d="M22 -4L38 33 M96 43L129 98 M174 55L193 -2" stroke="#927b54" stroke-width="4.2"/>
+        <path d="M22 -4L38 33 M96 43L129 98 M174 55L193 -2" stroke="#fff6d4" stroke-width="3"/>
+        <path d="M-2 36L45 32L84 43H138L173 55L243 53" stroke="#725f47" stroke-width="5.8"/>
+        <path d="M-2 36L45 32L84 43H138L173 55L243 53" stroke="#fff9df" stroke-width="4.4"/>
+        <path d="M113 40H138M113 46H138" stroke="#324959" stroke-width="1.3"/>
+        <path d="M-2 36L45 32L84 43H138L173 55L243 53" stroke="#ce9756" stroke-dasharray="3 2" stroke-width=".65"/>
+      </g>
+      <g id="village">
+        <use xlink:href="#farmhouse" x="45" y="17"/><use xlink:href="#farmhouse" x="55" y="17"/><use xlink:href="#farmhouse" x="65" y="17"/>
+        <use xlink:href="#farmhouse" x="45" y="24"/><use xlink:href="#farmhouse" x="55" y="24"/><use xlink:href="#farmhouse" x="65" y="24"/>
+        <use xlink:href="#farmhouse" x="198" y="58"/><use xlink:href="#farmhouse" x="209" y="58"/><use xlink:href="#farmhouse" x="220" y="58"/>
+        <use xlink:href="#farmhouse" x="198" y="65"/><use xlink:href="#farmhouse" x="209" y="65"/><use xlink:href="#farmhouse" x="220" y="65"/>
+      </g>
+    </g>
+  </defs>
+  <rect width="1140" height="360" fill="white"/>
+  <g id="inputs">
+    <g transform="translate(18 15) scale(1.5)" clip-path="url(#view-a)"><use xlink:href="#landscape"/></g>
+    <g transform="translate(18 210) scale(1.5)" clip-path="url(#view-b)"><use xlink:href="#landscape"/></g>
+    <g fill="none" stroke="#244653" stroke-width="1.6">
+      <rect x="18" y="15" width="219" height="135"/>
+      <rect x="159" y="210" width="219" height="135"/>
+    </g>
+    <g transform="translate(159 15)">
+      <path d="M15 64.5v195 M41.25 40.5v195 M66 64.5v195" stroke="white" stroke-width="6"/>
+      <path d="M15 64.5v195 M41.25 40.5v195 M66 64.5v195" stroke="#104E67" stroke-width="3.25"/>
+      <use xlink:href="#landmarks"/>
+      <use xlink:href="#landmarks" y="195"/>
+    </g>
+    <path fill="white" d="M19 16h34v34H19z M343 310h34v34h-34z"/>
+    <text x="36" y="42" text-anchor="middle">A</text>
+    <text x="360" y="336" text-anchor="middle">B</text>
+  </g>
+  <path id="merge" d="M335 180H424m-15-14 16 14-16 14" fill="none" stroke="#153746" stroke-width="5" stroke-linejoin="round"/>
+  <g id="panorama" transform="translate(462 56.25)">
+    <g transform="scale(2.75)" clip-path="url(#full)"><use xlink:href="#landscape"/></g>
+    <rect width="660" height="247.5" fill="none" stroke="#244653" stroke-width="1.6"/>
+    <g fill="none" stroke="#104E67" stroke-width="2.6">
+      <path d="M0 -9V-23h181m39 0h181.5v14"/>
+      <path d="M258.5 257v14H440m39 0h181v-14"/>
+    </g>
+    <g text-anchor="middle">
+      <text x="200.75" y="-14">A</text>
+      <text x="459.25" y="280">B</text>
+    </g>
+    <use xlink:href="#mark" x="286" y="118.25"/>
+    <use xlink:href="#mark" x="334.125" y="74.25"/>
+    <use xlink:href="#mark" x="379.5" y="118.25"/>
+  </g>
+</svg>

@@ -29,6 +29,7 @@ class PresentationTests(unittest.TestCase):
                 paper = catalog["papers"][f["paper"]]
                 url = f"{paper['url']}#page={f['page']}"
                 label = f"{f['name']} · Fig. {f['figure']}"
+                self.assertIn(f"[PNG](../assets/papers/{key}.png)", row)
                 self.assertIn(f"[{label}]({url})", row)
                 venue = (paper["version_date"] if key.startswith("E")
                          else f"[{paper['conf']}]({paper['award']})")
@@ -51,7 +52,9 @@ class PresentationTests(unittest.TestCase):
         for path in [*ROOT.glob("README*.md"), *SKILL.rglob("*.md")]:
             base = SKILL if path.is_relative_to(SKILL) else ROOT
             text = path.read_text(encoding="utf-8")
-            for link in re.findall(r"\]\(([^)]+)\)", text):
+            links = re.findall(r"\]\(([^)]+)\)", text)
+            links.extend(re.findall(r'(?:href|src)="([^"]+)"', text))
+            for link in links:
                 with self.subTest(document=path.name, link=link):
                     url = urlsplit(link)
                     if url.scheme in ("https", "http"):
@@ -64,21 +67,37 @@ class PresentationTests(unittest.TestCase):
                         anchors = [h.lower().replace(" ", "-") for h in headings]
                         self.assertIn(unquote(url.fragment), anchors)
 
-    def test_framework_assets(self):
+    def test_portfolio_links(self):
+        for path in (ROOT / "README.md", ROOT / "README.zh-CN.md"):
+            with self.subTest(page=path.name):
+                intro = path.read_text(encoding="utf-8").split("\n## ", 1)[0]
+                links = re.findall(r'<a href="([^"]+)"><img src="([^"]+)"', intro)
+                images = ["skills/paper-figures/assets/" + name for name in (
+                    "system-architecture.svg", "figure-workflow.svg", "distributions.svg"
+                )]
+                self.assertEqual(links, [(src, src) for src in images])
+
+    def test_diagram_assets(self):
         assets = SKILL / "assets"
         viewer = (assets / "diagram-check.html").read_text(encoding="utf-8")
-        for guide, filename, lang in (
-            ("README.md", "framework.svg", "en"),
-            ("README.zh-CN.md", "framework.zh-CN.svg", "zh-CN"),
-            ("skills/paper-figures/references/architecture.md", "stitching.svg", "en"),
+        for guide, filename in (
+            ("overview.md", "figure-workflow.svg"),
+            ("architecture.md", "system-architecture.svg"),
+            ("results.md", "distributions.svg"),
+            ("overview.md", "stitching-overview.svg"),
+            ("architecture.md", "stitching.svg"),
         ):
             with self.subTest(filename=filename):
-                self.assertIn(filename, (ROOT / guide).read_text(encoding="utf-8"))
-                if filename.startswith("framework"):
-                    self.assertIn(f'"{filename}"', viewer)
+                for doc in [ROOT / "README.md", ROOT / "README.zh-CN.md", SKILL / "references" / guide]:
+                    self.assertIn(filename, doc.read_text(encoding="utf-8"))
+                self.assertIn(f'src="{filename}"', viewer)
                 root = ET.parse(assets / filename).getroot()
-                self.assertEqual(root.get("{http://www.w3.org/XML/1998/namespace}lang"), lang)
-                self.assertIsNotNone(root.find(".//{*}text"))
+                self.assertEqual(root.get("{http://www.w3.org/XML/1998/namespace}lang"), "en")
+                if filename in ("figure-workflow.svg", "system-architecture.svg", "distributions.svg"):
+                    self.assertIsNone(root.find(".//{*}text"))
+                    self.assertIsNone(root.find(".//{*}image"))
+                else:
+                    self.assertIsNotNone(root.find(".//{*}text"))
                 self.assertIsNotNone(root.find(".//{*}g[@id]"))
                 ids = [n.get("id") for n in root.iter() if "id" in n.attrib]
                 self.assertEqual(len(ids), len(set(ids)))

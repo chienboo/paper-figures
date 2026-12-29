@@ -1,7 +1,7 @@
 interface:
   display_name: "FigCraft"
-  short_description: "Draw or refine editable diagrams for research papers"
+  short_description: "Draw system diagrams, workflows, and paper figures"
   icon_small: "./assets/figcraft.svg"
   icon_large: "./assets/figcraft.svg"
-  brand_color: "#145C78"
-  default_prompt: "Use $paper-figures to draw an editable framework diagram from my method. Show what flows between stages and where the key change happens."
+  brand_color: "#104E67"
+  default_prompt: "Use $paper-figures to identify the main relationship in my method, inspect a relevant conference figure, then draw it with visual examples and short labels."

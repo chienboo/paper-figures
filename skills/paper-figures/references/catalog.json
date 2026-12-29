@@ -1,4 +1,38 @@
 {
+  "search_groups": [
+    {
+      "terms": ["系统架构", "系统架构图", "system architecture"],
+      "figures": ["A02", "M11", "E05", "E06", "E07", "E08"]
+    },
+    {
+      "terms": ["任务流程", "任务流程图", "流程图", "工作流", "workflow", "flowchart", "pipeline"],
+      "figures": ["A02", "M03", "M08", "M09", "M10", "M11", "M13", "M15", "E02", "E03", "E05", "E09", "E10"]
+    },
+    {
+      "terms": ["交互与反馈", "交互图", "反馈回路", "interaction and feedback", "feedback loop"],
+      "figures": ["A03", "M03", "M11", "M12", "E01", "E02", "E03", "E04", "E05", "E06", "E07", "E08"]
+    },
+    {
+      "terms": ["模型结构", "模型结构图", "模型架构", "模型架构图", "神经网络", "神经网络图", "model architecture", "neural network"],
+      "figures": ["A01", "A02", "A03", "A04", "A05", "A06", "A08", "A09", "A10", "M02", "M08", "M14"]
+    },
+    {
+      "terms": ["局部机制", "机制图", "mechanism"],
+      "figures": ["A04", "A07", "A09", "A10", "M02", "M04", "M12", "M14", "E07", "E09", "E10"]
+    },
+    {
+      "terms": ["动机与对比", "动机图", "方法对比", "motivation and comparison"],
+      "figures": ["A10", "M01", "M02", "M06", "M15", "E04", "E10"]
+    },
+    {
+      "terms": ["能力展示", "首图", "teaser", "capabilities"],
+      "figures": ["M05", "M07"]
+    },
+    {
+      "terms": ["结果图", "实验结果", "results"],
+      "figures": ["R01", "R02", "R03", "R04", "R05", "R06", "R07", "R08", "R09", "R10", "E11", "E12"]
+    }
+  ],
   "papers": {
     "vggt": {
       "title": "VGGT: Visual Geometry Grounded Transformer",
@@ -389,8 +423,8 @@
         151.0
       ],
       "heading": "固定接口，比较内部实现",
-      "read": "两个模块并列，输入、输出与旁路的语法完全一致。宽度标注和内部层数直接暴露差异。",
-      "apply": "适合对照原模块与替换件。先对齐相同接口，再分配内部空间，黑白打印也能读懂。",
+      "read": "两个模块并排，输入、输出和旁路的画法一致。",
+      "apply": "对齐共同接口，读者就能直接比较两种实现的宽度与层数。",
       "heading_en": "Identity shortcut",
       "note_en": "Keep the input and output aligned to isolate what changes inside the block."
     },
@@ -526,7 +560,7 @@
       ],
       "heading": "把失败原因放在结果旁",
       "read": "每行固定一个输入，每列改变一个配置。碰撞与不稳定有各自的文字标签，符号辅助区分成败。",
-      "apply": "展示消融案例时保持视角一致，逐格写明失败判据。总体失败率另用完整样本计算。",
+      "apply": "展示消融案例时保持视角一致，用短标签标出各格的失败类型。总体失败率另用完整样本计算。",
       "heading_en": "Failure modes",
       "note_en": "Keep each input fixed across variants and mark the specific type of failure."
     },

@@ -59,7 +59,7 @@ from third to first. Recall is the fraction of queries with a hit in the top k.<
 <text x="564" y="277" font-size="23" fill="#c0441d" text-anchor="middle" font-weight="bold">D3</text>
 <circle cx="845" cy="165" r="7" fill="#c0441d"/>
 <text x="881" y="173" font-size="23" fill="#c0441d" text-anchor="middle" font-weight="bold">D3</text>
-<text x="723" y="428" font-size="23" fill="#c0441d" text-anchor="middle" >D3 is the relevant document</text>
+<text x="723" y="428" font-size="23" fill="#c0441d" text-anchor="middle" >Relevant document · D3</text>
 </g>
 <g id="recall">
 <text x="996" y="63" font-size="35" fill="#1b262e" text-anchor="start" font-family="STIXGeneral, Times New Roman, serif" font-weight="bold" font-style="italic">c</text>

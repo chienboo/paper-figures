@@ -1,18 +1,22 @@
 #!/usr/bin/env python3
-"""Render selected paper figures from the cited PDF editions for local study."""
+"""Browse bundled paper figures offline or render them from the cited PDFs."""
 
 import argparse
 from hashlib import sha256
 from html import escape
 from http.client import HTTPException
 import json
+from os.path import relpath
 from pathlib import Path
 import sys
 from time import sleep
 from urllib.error import HTTPError
+from urllib.parse import quote
 from urllib.request import Request, urlopen
 
-CATALOG = Path(__file__).resolve().parents[1] / "references" / "catalog.json"
+SKILL = Path(__file__).resolve().parents[1]
+CATALOG = SKILL / "references" / "catalog.json"
+BUNDLED = SKILL / "assets" / "papers"
 CACHE = Path.home() / ".cache" / "paper-figures"
 LIMIT = 80 * 1024 * 1024
 
@@ -58,7 +62,8 @@ def caption(figure, lang):
     return f"{figure['name']} · Fig. {figure['figure']} · PDF p. {figure['page']}"
 
 
-def card(key, figure, paper, lang="en"):
+def card(key, figure, paper, lang="en", src=None):
+    src = escape(src or f"{key}.png")
     url = escape(paper["url"]) + "#page=" + str(figure["page"])
     label = caption(figure, lang)
     if lang == "zh":
@@ -75,13 +80,37 @@ def card(key, figure, paper, lang="en"):
     return f"""<article id="{key}">
         <small>{key}　/　{source}</small>
         <h2>{escape(title)}</h2>
-        <a href="{key}.png"><img src="{key}.png" alt="{escape(label)}"></a>
+        <a href="{src}"><img src="{src}" alt="{escape(label)}"></a>
         <p><a href="{url}">{escape(label)} ↗</a></p>
         {note}
     </article>"""
 
 
-def gallery(cards, lang="en"):
+def gallery_filters(groups, lang):
+    label, all_label = ("按构图目的筛选", "全部") if lang == "zh" else ("Filter by purpose", "All")
+    buttons = [f'<button aria-pressed="true" data-ids="">{all_label}</button>']
+    for group in groups:
+        name = next(term for term in group["terms"] if term.isascii() == (lang == "en"))
+        ids = escape(" ".join(group["figures"]))
+        buttons.append(f'<button aria-pressed="false" data-ids="{ids}">{escape(name.capitalize())}</button>')
+    return f'<nav hidden aria-label="{label}">{" ".join(buttons)}</nav>' + """
+<script>
+const filters = document.querySelector('nav');
+for (const button of filters.querySelectorAll('button')) {
+  button.onclick = () => {
+    filters.querySelector('[aria-pressed=true]').setAttribute('aria-pressed', 'false');
+    button.setAttribute('aria-pressed', 'true');
+    const ids = button.dataset.ids.split(' ');
+    for (const card of document.querySelectorAll('article')) {
+      card.hidden = !!button.dataset.ids && !ids.includes(card.id);
+    }
+  };
+}
+filters.hidden = false;
+</script>"""
+
+
+def gallery(cards, lang="en", groups=()):
     if lang == "zh":
         code = "zh-CN"
         title = "FigCraft · 论文绘图参考"
@@ -96,16 +125,22 @@ main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1
 article{background:white;border:1px solid #c8d6d9;border-radius:8px;padding:20px;min-width:0}
 img{width:100%;aspect-ratio:1.75;object-fit:contain;cursor:zoom-in}
 h2,p{margin:.4em 0} a,b,small{color:#00675a}a{text-underline-offset:.2em}
+nav{margin:1em 0} button{font:inherit;font-size:.92em;padding:.25em .7em;margin:.2em 0;
+color:#00675a;background:white;border:1px solid #c8d6d9;border-radius:6px;cursor:pointer}
+button:hover{border-color:#00675a} button[aria-pressed=true]{color:white;background:#00675a}
 """
     body = "\n".join(cards)
+    filters = gallery_filters(groups, lang) if groups else ""
     return f"""<!doctype html><html lang="{code}"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><style>{styles}</style>
-<h1>{title}</h1><p>{note}</p><main>{body}</main></html>
+<h1>{title}</h1><p>{note}</p>{filters}<main>{body}</main></html>
 """
 
 
 def matches(query, key, catalog):
+    if any(query in group["terms"] and key in group["figures"] for group in catalog["search_groups"]):
+        return True
     figure = catalog["figures"][key]
     paper = catalog["papers"][figure["paper"]]
     fields = (
@@ -116,6 +151,44 @@ def matches(query, key, catalog):
     return any(query in value.casefold() for value in fields)
 
 
+def bundled_images(keys):
+    for key in keys:
+        image = BUNDLED / f"{key}.png"
+        try:
+            with image.open("rb") as stream:
+                if stream.read(8) != b"\x89PNG\r\n\x1a\n":
+                    raise ValueError("Invalid PNG header")
+        except (OSError, ValueError) as exc:
+            print(f"{image}: {exc}", file=sys.stderr)
+            continue
+        yield key, image
+
+
+def pdf_images(keys, catalog, cache, offline, pymupdf):
+    figures = catalog["figures"]
+    papers = cache / "papers"
+    papers.mkdir(parents=True, exist_ok=True)
+    groups = {}
+    for key in keys:
+        groups.setdefault(figures[key]["paper"], []).append(key)
+    for name, group in groups.items():
+        paper = catalog["papers"][name]
+        try:
+            data = paper_bytes(papers / (name + ".pdf"), paper, offline)
+            with pymupdf.open(stream=data, filetype="pdf") as doc:
+                for key in group:
+                    f = figures[key]
+                    page = doc[f["page"] - 1]
+                    clip = pymupdf.Rect(f["clip"])
+                    if clip.is_empty or not page.rect.contains(clip):
+                        raise ValueError(f"{key} crop falls outside the page")
+                    image = cache / (key + ".png")
+                    page.get_pixmap(matrix=pymupdf.Matrix(4, 4), clip=clip).save(str(image))
+                    yield key, image
+        except (OSError, HTTPException, RuntimeError, ValueError, IndexError) as exc:
+            print(f"{', '.join(group)} · {exc} · {paper['url']}", file=sys.stderr)
+
+
 def main(argv=None):
     catalog = json.loads(CATALOG.read_text(encoding="utf-8"))
     figures = catalog["figures"]
@@ -124,10 +197,12 @@ def main(argv=None):
     parser.add_argument("--list", action="store_true", help="List figures and sources offline")
     parser.add_argument(
         "--search", metavar="QUERY",
-        help="List figures matching a substring in IDs, papers, conferences or bilingual notes offline",
+        help="Search offline by diagram type (e.g. workflow, 系统架构) or a substring in IDs, "
+             "papers, conferences or bilingual notes",
     )
     parser.add_argument("--all", action="store_true", help="Select all figures")
-    parser.add_argument("--offline", action="store_true", help="Read only cached PDFs")
+    parser.add_argument("--from-pdf", action="store_true", help="Render from cited PDFs instead of bundled PNGs")
+    parser.add_argument("--offline", action="store_true", help="Use cached PDFs only with --from-pdf")
     parser.add_argument("--cache", type=Path, default=CACHE, help=f"Cache directory (default {CACHE})")
     parser.add_argument("--lang", choices=("en", "zh"), default="en", help="Language of the list and gallery")
     args = parser.parse_args(argv)
@@ -159,40 +234,30 @@ def main(argv=None):
             print(f"{key}  {heading} · {caption(f, args.lang)}  {url}#page={f['page']}")
         return 0
 
-    try:
-        import pymupdf
-    except ImportError:
-        parser.error('Rendering requires PyMuPDF. Run python3 -m pip install "PyMuPDF>=1.24.3"')
-
     cache = args.cache.expanduser().resolve()
-    papers = cache / "papers"
-    papers.mkdir(parents=True, exist_ok=True)
-    cards = {}
-    groups = {}
-    for key in keys:
-        groups.setdefault(figures[key]["paper"], []).append(key)
-    for name, group in groups.items():
-        paper = catalog["papers"][name]
+    if args.from_pdf:
+        if cache == BUNDLED.resolve():
+            parser.error("Choose a cache outside the bundled images directory")
         try:
-            data = paper_bytes(papers / (name + ".pdf"), paper, args.offline)
-            with pymupdf.open(stream=data, filetype="pdf") as doc:
-                for key in group:
-                    f = figures[key]
-                    page = doc[f["page"] - 1]
-                    clip = pymupdf.Rect(f["clip"])
-                    if clip.is_empty or not page.rect.contains(clip):
-                        raise ValueError(f"{key} crop falls outside the page")
-                    image = cache / (key + ".png")
-                    page.get_pixmap(matrix=pymupdf.Matrix(4, 4), clip=clip).save(str(image))
-                    cards[key] = card(key, f, paper, args.lang)
-                    print(image, flush=True)
-        except (OSError, HTTPException, RuntimeError, ValueError, IndexError) as exc:
-            print(f"{', '.join(group)} · {exc} · {paper['url']}", file=sys.stderr)
+            import pymupdf
+        except ImportError:
+            parser.error('--from-pdf requires PyMuPDF. Run python3 -m pip install "PyMuPDF>=1.24.3"')
+        images = pdf_images(keys, catalog, cache, args.offline, pymupdf)
+    else:
+        images = bundled_images(keys)
+    cache.mkdir(parents=True, exist_ok=True)
+    cards = {}
+    for key, image in images:
+        figure = figures[key]
+        src = quote(Path(relpath(image, cache)).as_posix())
+        cards[key] = card(key, figure, catalog["papers"][figure["paper"]], args.lang, src)
+        print(image, flush=True)
     complete = len(cards) == len(keys)
     if cards:
         filename = "index.html" if args.all else "selection.html"
         path = cache / (filename if complete else "partial.html")
-        html = gallery([cards[k] for k in keys if k in cards], args.lang)
+        groups = catalog["search_groups"] if args.all and complete else ()
+        html = gallery([cards[k] for k in keys if k in cards], args.lang, groups)
         path.write_text(html, encoding="utf-8")
         print(path)
     return int(not complete)
