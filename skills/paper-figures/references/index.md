@@ -17,7 +17,7 @@ Start with the question your figure should answer. An overview can show a whole 
 | Teaser · 能力展示 | What becomes possible? | [M05](../assets/papers/M05.png) · [M07](../assets/papers/M07.png) |
 | Results · 结果图 | Which observations support the claim? | [R02](../assets/papers/R02.png) · [R08](../assets/papers/R08.png) |
 
-The 47 PNGs in `assets/papers/` are figure crops from the cited PDFs. A, M, and R cover 21 main conference award papers. E covers nine preprints and technical reports. The source links point to the cited pages. Credit the authors and check permissions before reusing or distributing their work.
+The 47 PNGs in `assets/papers/` are figure crops from the cited PDFs. A, M, and R cover 21 main conference award papers. E covers nine preprints and technical reports. The source links point to the cited pages. The [FigCraft license](../LICENSE.md) excludes these figures. Credit the authors and check the terms of the source paper before reuse.
 
 ## Find and inspect originals
 

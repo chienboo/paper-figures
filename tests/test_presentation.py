@@ -47,6 +47,13 @@ class PresentationTests(unittest.TestCase):
                     for field in fields:
                         self.assertIn(escape(f[field]), html)
 
+    def test_standalone_license(self):
+        terms = (ROOT / "LICENSE.md").read_bytes()
+        self.assertEqual(terms, (SKILL / "LICENSE.md").read_bytes())
+        for path in (ROOT / "README.md", ROOT / "README.zh-CN.md", SKILL / "SKILL.md"):
+            with self.subTest(document=path.name):
+                self.assertIn("LICENSE.md", path.read_text(encoding="utf-8"))
+
     def test_portable_links(self):
         # Skill resources must resolve even when installed without the repo.
         for path in [*ROOT.glob("README*.md"), *SKILL.rglob("*.md")]:

@@ -24,7 +24,9 @@
 
 ## Install
 
-Copy [skills/paper-figures](skills/paper-figures/) into `${CODEX_HOME:-$HOME/.codex}/skills/`. For the standalone skill ZIP, extract its `paper-figures` folder directly there. Keep `SKILL.md`, `assets/`, `references/`, `scripts/`, and `agents/` together.
+FigCraft is licensed for [noncommercial research and study](LICENSE.md) only. You may publish your original figures. Commercial use or distribution outside your group requires [prior written permission](https://github.com/chienboo/paper-figures/issues/new?title=FigCraft%20license%20request).
+
+Copy [skills/paper-figures](skills/paper-figures/) into `${CODEX_HOME:-$HOME/.codex}/skills/`. For the standalone skill ZIP, extract its `paper-figures` folder directly there. Keep `SKILL.md`, `LICENSE.md`, `assets/`, `references/`, `scripts/`, and `agents/` together.
 
 Open a new Codex conversation in your project and point to your method, code, or sketch.
 
@@ -70,7 +72,7 @@ python3 scripts/figures.py --all
 
 Open `selection.html` for the pair or `index.html` for the full gallery. Both use the bundled images. The [reference guide](skills/paper-figures/references/index.md#find-and-inspect-originals) covers PDF rendering and custom output paths.
 
-These figures are cropped from the cited papers for local study. Check permissions before redistribution or adaptation and credit the original authors.
+The 47 figure crops are excluded from the FigCraft license. Check the terms of each source paper before reusing a figure and credit its authors.
 
 ## Print preview
 

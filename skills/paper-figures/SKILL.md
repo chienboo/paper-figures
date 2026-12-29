@@ -1,5 +1,6 @@
 ---
 name: paper-figures
+license: Noncommercial research and study only. See LICENSE.md for terms and exclusions.
 description: "用 FigCraft 绘制、重画或评审论文插图，包括系统架构、任务流程、智能体协作、模型结构与方法总览。支持局部精修、去 AI 味和查找顶会原图。Draw, refine, or critique paper figures, including system diagrams, workflows, model architectures, method overviews, frameworks and teasers. Plot supplied results on request."
 ---
 

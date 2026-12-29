@@ -24,7 +24,9 @@
 
 ## 安装
 
-把 [skills/paper-figures](skills/paper-figures/) 整个目录复制到 `${CODEX_HOME:-$HOME/.codex}/skills/`。如果用独立技能包，将压缩包里的 `paper-figures` 文件夹直接解压到这里，保留完整目录结构。
+FigCraft [仅限非商业研究与学习](LICENSE.md#中文说明)。你可以发表自己绘制的原创图。商用或向小组外分发 FigCraft 须事先取得书面授权。[申请授权](https://github.com/chienboo/paper-figures/issues/new?title=FigCraft%20license%20request)
+
+把 [skills/paper-figures](skills/paper-figures/) 整个目录复制到 `${CODEX_HOME:-$HOME/.codex}/skills/`。如果用独立技能包，将压缩包里的 `paper-figures` 文件夹直接解压到这里，保留 `LICENSE.md` 和完整目录结构。
 
 在项目里新开一个 Codex 会话，指出要画的方法、代码或草图。
 
@@ -70,7 +72,7 @@ python3 scripts/figures.py --all --lang zh
 
 打开命令输出的 `selection.html` 对照两张图，或用 `index.html` 浏览全部原图。若需指定输出目录或重新从 PDF 取图，见[图库用法](skills/paper-figures/references/index.md#find-and-inspect-originals)。
 
-随包图片由所引论文的对应页面裁切，供本地学习。转载或改编前请核对授权，注明原作者和出处。
+47 张论文原图不在 FigCraft 的授权范围内。转载或改编前请核对原文的许可条款，注明原作者和出处。
 
 ## 出图校样
 
